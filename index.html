@@ -26,8 +26,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="prayers-data.js?v=20261229a"></script>
-<script src="song-data.js?v=20261229a"></script>
+<script src="prayers-data.js?v=20261230a"></script>
+<script src="song-data.js?v=20261230a"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8e2b2b"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#f7f6f4"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#f7f6f4"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&amp;family=Noto+Serif+KR:wght@400;600&amp;family=Noto+Serif+Hebrew:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -53,6 +53,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 @keyframes lotFloat{from{translate:0 -6px}to{translate:0 7px}}
 @keyframes lotDraw{0%{opacity:.2;transform:scale(.7)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes dvPop{0%{transform:scale(.4);opacity:.3}55%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@media (max-height:740px){.heroVerse{display:none;}}
 @keyframes sgBloom{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .wkeep,.wkeep *{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;}
 </style>
@@ -317,18 +318,18 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   <sc-if value="{{ statsMode }}" hint-placeholder-val="{{ false }}">{{ statsBody }}</sc-if>
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
   <main style="position:relative;min-height:100dvh;overflow:hidden;background:#090908;animation:riseIn .4s ease;">
-    <sc-if value="{{ heroIsJoshua }}" hint-placeholder-val="{{ true }}">
-    <img src="assets/joshua-hero.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0%;">
-    </sc-if>
-    <sc-if value="{{ heroIsOita }}" hint-placeholder-val="{{ false }}">
-    <img src="assets/oita-hero.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0%;">
-    </sc-if>
-    <sc-if value="{{ heroIsStamp }}" hint-placeholder-val="{{ false }}">
-    <div style="position:absolute;inset:0;background:#600001;"></div>
-    <div style="position:absolute;left:0;top:0px;width:100%;display:flex;flex-direction:column;">
-      <img src="assets/stamp-hero.jpg" alt="" style="display:block;width:100%;height:auto;">
-      <img src="assets/stamp-hero.jpg" alt="" aria-hidden="true" style="display:block;width:100%;height:auto;transform:scaleY(-1);filter:grayscale(1) contrast(1.15) brightness(.55);opacity:.35;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 60%);"></div>
-    </sc-if>
+    <!-- 신년특별부흥회 포스터(가로형): 원본 그대로 상단 띠 + 아래로 비친 반사 · 따뜻한 갈색 바탕 -->
+    <div style="position:absolute;inset:0;background:#231912;"></div>
+    <div style="position:absolute;left:0;right:0;top:calc(max(env(safe-area-inset-top),10px) + 46px);display:flex;flex-direction:column;">
+      <img src="assets/revival-hero.webp" alt="겨울도 지나고 비도 그쳤고 — 신년특별부흥회 포스터" style="display:block;width:100%;height:auto;aspect-ratio:1350 / 756;background:#efe3d3;">
+      <div style="position:relative;">
+        <img src="assets/revival-hero.webp" alt="" aria-hidden="true" style="display:block;width:100%;height:auto;aspect-ratio:1350 / 756;transform:scaleY(-1);filter:blur(3px) brightness(.72) saturate(.85);opacity:.62;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 78%);mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 78%);">
+        <div class="heroVerse" style="position:absolute;left:28px;right:28px;top:34%;text-align:center;color:#f3e7d6;text-shadow:0 2px 18px rgba(0,0,0,.55);">
+          <div style="font-family:'Noto Serif KR',serif;font-size:19px;line-height:1.7;font-weight:600;word-break:keep-all;">나의 사랑, 내 어여쁜 자야<br>일어나서 함께 가자</div>
+          <div style="margin-top:8px;font-size:11px;letter-spacing:.14em;color:rgba(243,231,214,.72);">아가 2:10</div>
+        </div>
+      </div>
+    </div>
     <div style="position:absolute;inset:0;background:{{ heroGrad }};"></div>
 
     <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(env(safe-area-inset-top),10px) 14px 0 22px;">
@@ -1278,11 +1279,11 @@ class Component extends DCLogic {
     for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
     return prefix + h.toString(36);
   }
-  PATCH_VER = '20261229a';
+  PATCH_VER = '20261230a';
   PATCH_NOTES = [
+    "홈이 신년특별부흥회 포스터로, 아가서에 그날의 현장 사진이 들어갔습니다",
     "새 연재 — 아가서 강해 「겨울도 지나고 비도 그쳤고」 DAY 1이 열렸습니다",
-    "새 기도문 — 더 깊은 차원의 기도로 들어가는 여정에",
-    "기도문을 마치고 동역자에게 전하면, 받는 분에게 그 기도문이 바로 열립니다"
+    "새 기도문 — 더 깊은 차원의 기도로 들어가는 여정에"
   ];
   // ── 공유 주소: 지금 접속한 주소 그대로 (어느 주소로 들어와도 링크가 살아 있게) ──
   siteUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
@@ -1621,6 +1622,25 @@ class Component extends DCLogic {
           E('div',{'aria-live':'polite',style:{fontSize:13,color:this.state.sgHint?'var(--accent)':'var(--sub)',lineHeight:1.65,whiteSpace:'pre-line',marginTop:6}},
             this.state.sgHint||(bloomed?'동산이 만개했습니다':'가지를 눌러 그날의 말씀을 여세요\n읽은 날은 꽃으로 남습니다')) ]) ]));
   }
+  // 그날의 현장 스틸 + 제목 레이어. 얼굴 좌표(face=[x,y], 4:5 사진 기준 비율)로 잘림 위치를 계산해 얼굴을 늘 같은 높이에 둔다.
+  // 시트 = 16:9 띠(화면 높이 26% 이내), 얼굴은 띠 높이 36% 지점 · 핵심 = 4:5 표지(62% 이내), 30% 지점. 사진이 깨지면 어두운 제목 카드로 남는다.
+  sgHero(d,where){
+    if(!d||!d.photo) return null;
+    const E=React.createElement, read=where==='read', serif="'Noto Serif KR',serif";
+    const W=Math.min(window.innerWidth||375,480), H=Math.round(Math.min(W*(read?1.25:9/16),(window.innerHeight||812)*(read?0.62:0.26)));
+    const f=Array.isArray(d.face)&&d.face.length===2?d.face:[0.5,0.22];
+    const v=Math.min(1,0.8*H/W), t=read?0.3:0.36;                 // v = 사진 높이 중 보이는 비율
+    const o=v>=1?0:Math.max(0,Math.min(1-v,f[1]-t*v));
+    const pos=(f[0]*100).toFixed(1)+'% '+(v>=1?50:o/(1-v)*100).toFixed(1)+'%';
+    const kicker=['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ');
+    return E('div',{key:'hero',style:{position:'relative',width:'calc(100% + 48px)',height:H,margin:read?'-26px -24px 0':'0 -24px 16px',overflow:'hidden',background:'#1d1a17'}},[
+      E('img',{key:'i',src:d.photo,alt:'',decoding:'async',onError:e=>{ e.currentTarget.style.display='none'; },style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:pos}}),
+      E('div',{key:'g',style:{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(12,10,9,.38) 0%,rgba(12,10,9,0) 20%,rgba(12,10,9,0) '+(read?'62%':'44%')+',rgba(12,10,9,.86) 100%)'}}),
+      E('div',{key:'m',style:{position:'absolute',top:read?18:12,left:24,right:24,fontSize:10.5,letterSpacing:'.18em',fontWeight:700,color:'rgba(255,255,255,.84)',textShadow:'0 1px 8px rgba(0,0,0,.45)'}},(window.SONG_SERIES&&window.SONG_SERIES.sub)||''),
+      E('div',{key:'t',style:{position:'absolute',left:24,right:24,bottom:read?22:14,textShadow:'0 2px 18px rgba(0,0,0,.5)'}},[
+        E('div',{key:'k',style:{fontSize:read?12:11,letterSpacing:'.1em',fontWeight:700,color:'#e6b756'}},kicker),
+        E('div',{key:'h',style:{fontFamily:serif,fontSize:read?this.state.fs+9:23,fontWeight:600,color:'#fff',lineHeight:1.3,marginTop:read?8:4}},d.title) ]) ]);
+  }
   sgCanProclaim(d){ return (window.EXTRA_PRAYERS||[]).some(p=>p.title===d.prayerTitle); }
   sgProclaim(d){
     const key=this.keyFor('s',d.prayerTitle); this._songFrom=key;
@@ -1648,11 +1668,12 @@ class Component extends DCLogic {
     return React.createElement(React.Fragment,{key:'sheet'},
       React.createElement('div',{key:'dim',onClick:close,style:{position:'fixed',inset:0,background:'rgba(20,18,16,.38)',zIndex:90}}),
       this.wh('div',{position:'fixed',left:0,right:0,bottom:0,zIndex:91,background:'var(--card)',borderRadius:'24px 24px 0 0',padding:'14px 24px calc(28px + env(safe-area-inset-bottom))',maxWidth:480,maxHeight:'90dvh',overflowY:'auto',margin:'0 auto',boxSizing:'border-box',animation:'sheetUp .28s ease',wordBreak:'keep-all'},[
-        this.wh('div',{width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 20px'}),
-        this.wh('div',{fontSize:12,color:'var(--sub)'},['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ')),
-        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:22,color:'var(--text)',fontWeight:600,marginTop:8},d.title),
-        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:17,color:'var(--text)',lineHeight:1.75,marginTop:14},d.one),
-        this.wh('div',{display:'flex',flexDirection:'column',gap:10,marginTop:22},[
+        this.wh('div',{width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 14px'}),
+        ...(d.photo ? [this.sgHero(d,'sheet')] : [
+          this.wh('div',{fontSize:12,color:'var(--sub)'},['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ')),
+          this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:22,color:'var(--text)',fontWeight:600,marginTop:8},d.title) ]),
+        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:17,color:'var(--text)',lineHeight:1.75,marginTop:d.photo?0:14},d.one),
+        this.wh('div',{display:'flex',flexDirection:'column',gap:8,marginTop:20},[
           B('core','1분 · 핵심',open('core')),
           B('notes','10분 · 강해 노트',open('notes')),
           this.sgProclaimBtn(d),
@@ -1685,8 +1706,9 @@ class Component extends DCLogic {
           ib('fu',()=>this.fsUp(),'글자 크게','가+',16) ])),
       E('div',{key:'sc-'+d.id+'-'+this.state.sgMode,ref:el=>{ if(el) this._sgScroll=el; },style:{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain'}},
         this.wh('div',{maxWidth:480,margin:'0 auto',padding:'26px 24px calc(40px + env(safe-area-inset-bottom))',boxSizing:'border-box',wordBreak:'keep-all',overflowWrap:'break-word'},[
-          this.wh('div',{fontSize:12.5,color:'var(--sub)'},d.ref),
-          this.wh('div',{fontFamily:serif,fontSize:fs+5,fontWeight:600,color:'var(--text)',lineHeight:1.45,marginTop:8},d.title),
+          ...(!notes && d.photo ? [this.sgHero(d,'read')] : [
+            this.wh('div',{fontSize:12.5,color:'var(--sub)'},d.ref),
+            this.wh('div',{fontFamily:serif,fontSize:fs+5,fontWeight:600,color:'var(--text)',lineHeight:1.45,marginTop:8},d.title) ]),
           ...body,
           this.wh('div',{marginTop:36},this.sgProclaimBtn(d)) ])) ]);
   }
@@ -1747,35 +1769,16 @@ class Component extends DCLogic {
   }
 
   heroChoice() {
-    // 매일 07:00 기준 3장 순환: Joshua → Oita → Stamp
-    const dayNum = Math.floor((Date.now() - 7 * 3600e3) / 86400e3);
-    const anchor = Math.floor((new Date(2026, 8, 4, 12, 0, 0).getTime() - 7 * 3600e3) / 86400e3);
-    const slot = (((dayNum - anchor + 1) % 3) + 3) % 3; // 2026-10-02 = Stamp
-    if (slot === 2) return {
-      joshua: false, stamp: true,
-      img: 'assets/stamp-hero.jpg',
-      grad: 'linear-gradient(180deg,rgba(60,0,2,.36) 0%,rgba(60,0,2,0) 18%,rgba(60,0,2,0) 58%,rgba(96,0,1,.6) 80%,#600001 99%)',
-      fade: '#600001',
-      ctaBg: '#d8232a',
-      ctaShadow: '0 10px 26px rgba(0,0,0,.4)'
-    };
-    if (slot === 0) return {
-      joshua: true,
-      img: 'assets/joshua-hero.jpg',
-      grad: 'linear-gradient(180deg,rgba(70,2,6,.34) 0%,rgba(70,2,6,0) 18%,rgba(70,2,6,0) 55%,rgba(174,5,10,.55) 78%,#ae050a 99%)',
-      fade: '#ae050a',
-      ctaBg: '#e40f22',
-      ctaShadow: '0 10px 26px rgba(0,0,0,.4)'
-    };
+    // 2026-12-29: 일본(Promised Land) 포스터 3장 순환 종료 → 신년특별부흥회 포스터 1장
     return {
-      joshua: false,
-      img: 'assets/oita-hero.jpg',
-      grad: 'linear-gradient(180deg,rgba(8,7,6,.42) 0%,rgba(8,7,6,0) 20%,rgba(8,7,6,0) 60%,rgba(8,7,6,.55) 80%,#090908 99%)',
-      fade: '#090908',
-      ctaBg: '#d90f34',
-      ctaShadow: '0 10px 26px rgba(217,15,52,.45)'
+      img: 'assets/revival-hero.webp',
+      grad: 'linear-gradient(180deg,rgba(35,25,18,0) 0%,rgba(35,25,18,0) 52%,rgba(35,25,18,.55) 70%,#231912 88%)',
+      fade: '#231912',
+      ctaBg: '#9b3a2c',
+      ctaShadow: '0 10px 26px rgba(0,0,0,.35)'
     };
   }
+
 
 
   // ═══ 프레이리스트 ═══
@@ -2257,7 +2260,6 @@ class Component extends DCLogic {
         this.setState({ bgmPlay: !s.bgmPlay }, () => this.bgmSync());
       },
       goHome: setTab('home'), goPrayers: setTab('prayers'), goSettings: setTab('settings'),
-      heroIsJoshua: hero.joshua, heroIsOita: !hero.joshua && !hero.stamp, heroIsStamp: !!hero.stamp,
       heroImg: hero.img, heroGrad: hero.grad, heroCtaBg: hero.ctaBg, heroCtaShadow: hero.ctaShadow,
       reloadHome: () => location.reload(),
       tabHomeColor: s.tab === 'home' ? '#e6b756' : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabHomeWeight: s.tab === 'home' ? 600 : 400,

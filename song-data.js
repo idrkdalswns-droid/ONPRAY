@@ -67,5 +67,7 @@ window.SONG_SERIES.days.push({
       "2027년에 우리에게 필요한 것은 이 사랑입니다. 냉랭한 마음에 사랑의 불을 다시 붙여 달라고, 내 심령이 일어나고 내 기도가 바뀌게 해 달라고 구합시다. 말씀을 듣고 갈망하며 기도하는 사람에게 그 일이 일어납니다."
     ]}
   ],
-  prayerTitle: "아가서 DAY 1 · 노래 중의 노래"
+  prayerTitle: "아가서 DAY 1 · 노래 중의 노래",
+  photo: "assets/song/s1.webp",
+  face: [0.51, 0.22]
 });
