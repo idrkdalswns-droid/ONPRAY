@@ -26,8 +26,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="prayers-data.js?v=20261018a"></script>
-<script src="david-data.js?v=20261004a"></script>
+<script src="prayers-data.js?v=20261229a"></script>
+<script src="song-data.js?v=20261229a"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8e2b2b"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#f7f6f4"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#f7f6f4"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&amp;family=Noto+Serif+KR:wght@400;600&amp;family=Noto+Serif+Hebrew:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -53,6 +53,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 @keyframes lotFloat{from{translate:0 -6px}to{translate:0 7px}}
 @keyframes lotDraw{0%{opacity:.2;transform:scale(.7)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes dvPop{0%{transform:scale(.4);opacity:.3}55%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@keyframes sgBloom{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .wkeep,.wkeep *{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;}
 </style>
 </helmet>
@@ -373,6 +374,9 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
         </div>
       </sc-if>
       <div style="margin-top:16px;font-size:12px;color:rgba(255,255,255,.5);">오늘 <strong style="color:rgba(255,255,255,.82);font-weight:600;">{{ todayTotal }}명</strong>이 이 자리에서 선포했습니다</div>
+      <sc-if value="{{ songHomeOn }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ songHomeGo }}" style="display:block;max-width:100%;margin:4px auto 0;padding:6px 4px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ songHomeLabel }}</button>
+      </sc-if>
       <sc-if value="{{ streakLabel }}" hint-placeholder-val="{{ false }}">
         <div style="margin-top:6px;font-size:12px;color:#e6b756;font-weight:600;">{{ streakLabel }}</div>
       </sc-if>
@@ -689,6 +693,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
       </div>
     </section>
 
+    <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}">
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
         <div style="min-width:0;">
@@ -700,6 +705,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
         </button>
       </div>
     </section>
+    </sc-if>
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
       <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">내 기록 백업</h2>
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.6;word-break:keep-all;">즐겨찾기 · 프레이리스트 · 전신갑주 · 이어 읽기를 코드로 옮깁니다. 휴대폰을 바꿔도 이어서 쓸 수 있습니다.</p>
@@ -751,6 +757,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   <main style="position:relative;min-height:100dvh;">{{ davidBody }}</main>
   </sc-if>
 
+  <!-- ─── 아가서 ─── -->
+  <sc-if value="{{ isSong }}" hint-placeholder-val="{{ false }}">
+  <main style="position:relative;min-height:100dvh;">{{ songBody }}</main>
+  </sc-if>
+
 
   <!-- ─── 하단 탭 ─── -->
   <sc-if value="{{ chromeOn }}" hint-placeholder-val="{{ true }}">
@@ -763,9 +774,9 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabPrayWeight }};">기도문</span>
     </button>
-    <button onClick="{{ goDavid }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabDavidColor }};">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-      <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabDavidWeight }};">다윗의 노래</span>
+    <button onClick="{{ goSong }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabSongColor }};font-family:inherit;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"></path><path d="M12 12c-3.2 0-5.5-2.6-5.5-7 2.2 0 4 1 5.5 3 1.5-2 3.3-3 5.5-3 0 4.4-2.3 7-5.5 7z"></path><path d="M12 19c-1-2.8-3.2-4-6-4 .4 2.8 2.6 4.3 6 4z"></path></svg>
+      <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabSongWeight }};">아가서</span>
     </button>
     <button onClick="{{ goPl }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabPlColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h13M3 18h8"></path><path d="M16 15.5v-5l5 2.5z"></path></svg>
@@ -796,7 +807,8 @@ class Component extends DCLogic {
     bgmVol: parseInt(localStorage.getItem('sp_bgm_vol') || '45', 10),
     hours: null, online: null,
     hours2: null,
-    dv: 'map', dvSong: null, dvMode: 'page', dvPage: 0, dvPlay: false
+    dv: 'map', dvSong: null, dvMode: 'page', dvPage: 0, dvPlay: false,
+    sg: 'map', sgSel: null, sgMode: 'core', sgJust: null, sgHint: '', sgShareMsg: ''
   };
 
   DB = 'https://onpray-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -806,6 +818,8 @@ class Component extends DCLogic {
     if (/[?&]stats=1/.test(location.search)) { this.setState({ statsMode: true }); this.statsLoad(); }
     const grab = () => { if (window.PRAYER_DATA) { this.weekData = window.PRAYER_DATA; this.forceUpdate(); setTimeout(() => this.openFromLink(), 0); return true; } return false; };
     if (!grab()) { let n = 0; const t = setInterval(() => { if (grab() || ++n > 50) clearInterval(t); }, 100); }
+    // song-data.js가 늦게 도착해도 홈 한 줄과 아가서 탭이 갱신되게 한다
+    if (!window.SONG_SERIES) { let m = 0; this._sgWait = setInterval(() => { if (window.SONG_SERIES) { clearInterval(this._sgWait); this.forceUpdate(); } else if (++m > 50) clearInterval(this._sgWait); }, 100); }
     this.cid = localStorage.getItem('sp_cid') || (Math.random().toString(36).slice(2) + Date.now().toString(36));
     localStorage.setItem('sp_cid', this.cid);
     this.lastHour = new Date().getHours();
@@ -850,6 +864,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     clearInterval(this.liveTimer); clearTimeout(this.rzT); clearInterval(this.hourTimer); clearInterval(this.posTimer); clearTimeout(this._skT);
+    clearInterval(this._sgWait); clearTimeout(this._sgLinkT); clearTimeout(this._sgJustT);
     window.removeEventListener('pagehide', this.onLeave); this.onLeave && this.onLeave();
     if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
     window.removeEventListener('resize', this.onResize);
@@ -887,6 +902,8 @@ class Component extends DCLogic {
     (window.WORSHIP_TO_LIFE || []).forEach(p => kf('l', p.title));
     const wd = window.PRAYER_DATA;
     if (wd) wd.DAYS.forEach(d => m[this.keyFor('w', d.day + ' 보혈 선포')] = '보혈 선포 · ' + d.day);
+    const sgS = window.SONG_SERIES;
+    if (sgS && sgS.days) sgS.days.forEach(d => m['G_' + d.id] = '아가서 · DAY ' + d.day + ' · ' + d.title);
     const dv = window.DAVID_SONGS;
     if (dv) dv.parts.forEach(pt => pt.songs.forEach(sg => m['D_' + sg.id] = '다윗의 노래 · ' + sg.title));
     const wb = window.WORD_BOOKS || {};
@@ -1105,6 +1122,7 @@ class Component extends DCLogic {
 
   // 선포 완주 기록 · 연속일
   markDone() {
+    const ck = this.state.openKey || this.state.flowKey; if (ck) this.sgMarkByKey(ck);
     this.wearArmor();
     const k = this.dateKey();
     let log; try { log = JSON.parse(localStorage.getItem('sp_done') || '[]'); } catch (e) { log = []; }
@@ -1183,7 +1201,8 @@ class Component extends DCLogic {
     if (this._plNextTimer) { clearTimeout(this._plNextTimer); this._plNextTimer = null; }
     this.saveFlowPos();
     this.stopFlowLoop();
-    this.setState({ flowKey: null, flowPlay: false, collapsed: {}, query: '', pl: null, tab: this.state.pl ? 'pl' : this.state.tab });
+    const back = !this.state.pl && this.sgTakeReturn(this.state.flowKey);
+    this.setState(Object.assign({ flowKey: null, flowPlay: false, collapsed: {}, query: '', pl: null, tab: this.state.pl ? 'pl' : this.state.tab }, back ? { tab: 'song', sg: 'map', sgSel: null } : {}));
   }
   saveFlowPos() {
     const el = this.flowEl;
@@ -1259,11 +1278,11 @@ class Component extends DCLogic {
     for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
     return prefix + h.toString(36);
   }
-  PATCH_VER = '20261018a';
+  PATCH_VER = '20261229a';
   PATCH_NOTES = [
+    "새 연재 — 아가서 강해 「겨울도 지나고 비도 그쳤고」 DAY 1이 열렸습니다",
     "새 기도문 — 더 깊은 차원의 기도로 들어가는 여정에",
-    "기도문을 마치고 동역자에게 전하면, 받는 분에게 그 기도문이 바로 열립니다",
-    "새 기도문 — 정체가 아니라 안식, 새로운 문이 열리다"
+    "기도문을 마치고 동역자에게 전하면, 받는 분에게 그 기도문이 바로 열립니다"
   ];
   // ── 공유 주소: 지금 접속한 주소 그대로 (어느 주소로 들어와도 링크가 살아 있게) ──
   siteUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
@@ -1272,7 +1291,14 @@ class Component extends DCLogic {
   openFromLink() {
     if (this._linkDone) return;
     this._linkDone = true;
-    const key = new URLSearchParams(location.search).get('p');
+    const qs = new URLSearchParams(location.search);
+    const g = qs.get('g');
+    if (g) {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      this.sgOpenLink(g, 0);
+      return;
+    }
+    const key = qs.get('p');
     if (!key) return;
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
     if (/^[selw]/.test(key) && this.statsMap()[key]) this.openPrayer(key);
@@ -1511,6 +1537,159 @@ class Component extends DCLogic {
     return this.wh('div',{key:'david-'+v,position:'absolute',inset:0},sheet?[inner].concat(sheet):inner);
   }
 
+
+
+  // ═══ 아가서: 겨울에서 봄의 동산 ═══
+  sgDays(){ const S=window.SONG_SERIES; return S&&Array.isArray(S.days)?S.days:[]; }
+  sgFind(id){ return this.sgDays().find(d=>d.id===id); }
+  sgDayByKey(key){ return this.sgDays().find(d=>this.keyFor('s',d.prayerTitle)===key); }
+  sgReadIds(){ try{ const a=JSON.parse(localStorage.getItem('sp_song_read')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  sgMarkByKey(key){
+    const d=this.sgDayByKey(key); if(!d) return;
+    const r=this.sgReadIds(); if(r.indexOf(d.id)>=0) return;
+    r.push(d.id); localStorage.setItem('sp_song_read',JSON.stringify(r));
+  }
+  // 아가서에서 연 선포문이면 동산으로 돌아갈 상태를 돌려준다
+  sgTakeReturn(key){
+    if(!this._songFrom||key!==this._songFrom) return null;
+    const d=this.sgDayByKey(key); this._songFrom=null;
+    return { tab:'song', sg:'map', sgSel:null, sgJust:d?d.id:null };
+  }
+  sgOpenLink(id,n){
+    if(!window.SONG_SERIES){ if(n<50) this._sgLinkT=setTimeout(()=>this.sgOpenLink(id,n+1),100); return; }
+    if(this.sgFind(id)) this.setState({ tab:'song', sg:'map', sgSel:id });
+  }
+  sgHomeVals(){
+    const days=this.sgDays();
+    if(!days.length) return { songHomeOn:false, songHomeLabel:'', songHomeGo:()=>{} };
+    const now=new Date();
+    const doy=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,0))/86400000);
+    const d=days.length<window.SONG_SERIES.total?days[days.length-1]:days[doy%days.length];
+    return { songHomeOn:true, songHomeLabel:'아가서 · DAY '+d.day+' — '+d.one+' →', songHomeGo:()=>{ this._songFrom=null; this.setState({ tab:'song', sg:'map', sgSel:d.id }); } };
+  }
+  songBody(){
+    let v='map', kids;
+    try{
+      const S=window.SONG_SERIES;
+      if(!S||!Array.isArray(S.days)) kids=[this.wh('div',{padding:'120px 24px',textAlign:'center',fontSize:14,color:'var(--sub)'},'준비 중입니다')];
+      else {
+        const d=this.state.sgSel?this.sgFind(this.state.sgSel):null;
+        if(this.state.sg==='read'&&d){ v='read'; kids=[this.sgRead()]; }
+        else kids=[this.sgMap(), d?this.sgSheet():null];
+      }
+    }catch(err){ kids=[this.wh('div',{padding:24,color:'var(--sub)'},String(err))]; }
+    return React.createElement('div',{key:'song-'+v,style:{position:'absolute',inset:0}},...kids);
+  }
+  sgCellSvg(state){
+    const E=React.createElement;
+    const path=(k,d,stroke,w,fill)=>E('path',{key:k,d,stroke:stroke||'none',strokeWidth:w||0,fill:fill||'none',strokeLinecap:'round',strokeLinejoin:'round'});
+    let parts;
+    if(state==='bare') parts=[ path('s','M16 39 C15 30 18 24 16 13','#a8978a',1.2), path('a','M16 27 C13 24 11 23 9 19','#a8978a',1), path('b','M16.6 21 C19 19 21 18 22 15','#a8978a',1) ];
+    else if(state==='bud') parts=[ path('s','M16 39 C15 31 17 26 16 20','#8a9368',1.4), path('l','M16 31 C12 31 10 28 9.5 25 C13 25 15.5 27 16 31Z',null,0,'#7f8d5e'),
+      path('p','M16 7 C21 11 22 17 16 21 C10 17 11 11 16 7Z',null,0,'#e8a7b4'), path('m','M16 9 C18 13 18 17 16 21','#f6cdd5',1), path('c','M11.5 16 C12 20 14 21.5 16 21.5 C18 21.5 20 20 20.5 16 C18 18 14 18 11.5 16Z',null,0,'#8a9368') ];
+    else parts=[ path('s','M16 39 C15 32 17 28 16 22','#8a9368',1.4), path('l','M16 33 C20 33 22 30 22.500 27 C19 27 16.500 29 16 33Z',null,0,'#7f8d5e'),
+      ...[0,72,144,216,288].map(a=>E('path',{key:'p'+a,d:'M16 15 C10.500 12 10.500 5 16 4 C21.500 5 21.500 12 16 15Z',fill:a%144===0?'#fbeef0':'#f4cdd6',transform:'rotate('+a+' 16 15)'})),
+      E('circle',{key:'c',cx:16,cy:15,r:2.8,fill:'#e6b756'}) ];
+    return E('svg',{width:32,height:40,viewBox:'0 0 32 40','aria-hidden':true,style:{display:'block',overflow:'visible',opacity:state==='bare'?0.42:1,filter:state==='flower'?'drop-shadow(0 0 5px rgba(246,205,213,.55))':'none'}},parts);
+  }
+  sgMap(){
+    const S=window.SONG_SERIES, E=React.createElement, total=S.total||S.days.length, read=this.sgReadIds();
+    const nRead=S.days.filter(d=>read.indexOf(d.id)>=0).length;
+    const cells=Array.from({length:total},(_,i)=>{
+      const n=i+1, d=S.days.find(x=>x.day===n);
+      const st=!d?'bare':(read.indexOf(d.id)>=0?'flower':'bud');
+      // 완주 알림창이 닫힌 뒤에 꽃이 피도록 한다
+      const bloom=!!d&&this.state.sgJust===d.id&&!this.state.doneMsg;
+      if(bloom&&!this._sgJustT) this._sgJustT=setTimeout(()=>{ this._sgJustT=null; this.setState({sgJust:null}); },2000);
+      return E('button',{key:n,'aria-label':d?'DAY '+n+' · '+d.title+' · '+(st==='flower'?'읽음':'열림'):'DAY '+n+' · 준비 중',
+        onClick:()=>{ if(d) this.setState({sgSel:d.id,sgShareMsg:''}); else this.flash('sgHint','DAY '+n+' · 곧 열립니다'); },
+        style:{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-end',gap:4,width:'100%',minWidth:0,minHeight:64,padding:'4px 0',border:'none',background:'none',cursor:'pointer',fontFamily:'inherit'}},[
+          E('span',{key:'i',style:{display:'block',animation:bloom?'sgBloom .9s ease':'none'}},this.sgCellSvg(st)),
+          E('span',{key:'l',style:{fontSize:10,fontWeight:600,letterSpacing:'.02em',color:st==='flower'?'#e6b756':(st==='bud'?'rgba(247,244,238,.82)':'rgba(247,244,238,.35)')}},'D'+n) ]);
+    });
+    const bloomed=total>0&&nRead>=total;
+    return this.wh('div',{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:56,paddingBottom:90},
+      this.wh('div',{maxWidth:480,margin:'0 auto',wordBreak:'keep-all'},[
+        this.wh('div',{padding:'18px 24px 0'},[
+          this.wh('div',{fontSize:12,letterSpacing:'.08em',color:'var(--accent)',fontWeight:600},S.sub),
+          this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:24,color:'var(--text)',fontWeight:600,marginTop:8,lineHeight:1.45},S.title),
+          this.wh('div',{fontSize:13,color:'var(--sub)',marginTop:8,lineHeight:1.7},S.verse) ]),
+        this.wh('div',{margin:'18px 16px 0',borderRadius:24,background:'radial-gradient(110% 80% at 60% 30%,#2a231b 0%,#171411 75%)',padding:'22px 6px 18px',boxSizing:'border-box'},
+          this.wh('div',{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',columnGap:1,rowGap:14},cells)),
+        this.wh('div',{padding:'16px 24px 0',textAlign:'center'},[
+          this.wh('div',{fontSize:14,fontWeight:700,color:'var(--text)'},'꽃 '+nRead+' / '+total),
+          E('div',{'aria-live':'polite',style:{fontSize:13,color:this.state.sgHint?'var(--accent)':'var(--sub)',lineHeight:1.65,whiteSpace:'pre-line',marginTop:6}},
+            this.state.sgHint||(bloomed?'동산이 만개했습니다':'가지를 눌러 그날의 말씀을 여세요\n읽은 날은 꽃으로 남습니다')) ]) ]));
+  }
+  sgCanProclaim(d){ return (window.EXTRA_PRAYERS||[]).some(p=>p.title===d.prayerTitle); }
+  sgProclaim(d){
+    const key=this.keyFor('s',d.prayerTitle); this._songFrom=key;
+    // 읽기 화면은 sgSel로 날을 기억하므로, 동산의 시트일 때만 닫는다
+    if(this.state.sg!=='read') this.setState({sgSel:null});
+    this.chooseRead(key);
+  }
+  sgProclaimBtn(d){
+    const ok=this.sgCanProclaim(d);
+    return React.createElement('button',{key:'go',disabled:!ok,onClick:()=>this.sgProclaim(d),style:{display:'block',flex:'none',width:'100%',minHeight:52,borderRadius:26,border:'none',background:ok?'var(--accent)':'color-mix(in oklch, var(--accent) 16%, transparent)',color:ok?'#fff':'var(--sub)',fontSize:15,fontWeight:700,cursor:ok?'pointer':'default',fontFamily:'inherit'}},ok?'선포하기':'선포문 준비 중');
+  }
+  sgShare(d){
+    const link=this.siteUrl()+'?g='+encodeURIComponent(d.id);
+    const text='「'+d.title+'」 · 아가서 DAY '+d.day+'\n'+link;
+    if(navigator.share){ navigator.share({title:'ONPRAY',text,url:link}).catch(()=>{}); return; }
+    if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>this.flash('sgShareMsg','링크를 복사했습니다')).catch(()=>this.flash('sgShareMsg','복사하지 못했습니다'));
+    else this.flash('sgShareMsg','복사하지 못했습니다');
+  }
+  sgDate(str){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(str||''); return m?Number(m[2])+'월 '+Number(m[3])+'일':''; }
+  sgSheet(){
+    const d=this.sgFind(this.state.sgSel); if(!d) return null;
+    const close=()=>this.setState({sgSel:null});
+    const B=(k,label,fn)=>React.createElement('button',{key:k,onClick:fn,style:{display:'block',flex:'none',width:'100%',minHeight:52,borderRadius:26,border:'1px solid var(--line)',background:'transparent',color:'var(--text)',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},label);
+    const open=mode=>()=>{ this.logView('G_'+d.id); this.setState({sg:'read',sgMode:mode}); };
+    return React.createElement(React.Fragment,{key:'sheet'},
+      React.createElement('div',{key:'dim',onClick:close,style:{position:'fixed',inset:0,background:'rgba(20,18,16,.38)',zIndex:90}}),
+      this.wh('div',{position:'fixed',left:0,right:0,bottom:0,zIndex:91,background:'var(--card)',borderRadius:'24px 24px 0 0',padding:'14px 24px calc(28px + env(safe-area-inset-bottom))',maxWidth:480,maxHeight:'90dvh',overflowY:'auto',margin:'0 auto',boxSizing:'border-box',animation:'sheetUp .28s ease',wordBreak:'keep-all'},[
+        this.wh('div',{width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 20px'}),
+        this.wh('div',{fontSize:12,color:'var(--sub)'},['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ')),
+        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:22,color:'var(--text)',fontWeight:600,marginTop:8},d.title),
+        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:17,color:'var(--text)',lineHeight:1.75,marginTop:14},d.one),
+        this.wh('div',{display:'flex',flexDirection:'column',gap:10,marginTop:22},[
+          B('core','1분 · 핵심',open('core')),
+          B('notes','10분 · 강해 노트',open('notes')),
+          this.sgProclaimBtn(d),
+          B('share',this.state.sgShareMsg||'이 날 나누기',()=>this.sgShare(d)) ]) ]));
+  }
+  sgRead(){
+    const d=this.sgFind(this.state.sgSel); if(!d) return this.sgMap();
+    const E=React.createElement, fs=this.state.fs, notes=this.state.sgMode==='notes';
+    const serif="'Noto Serif KR',serif";
+    const ib=(k,fn,label,kid,fsz)=>E('button',{key:k,onClick:fn,'aria-label':label,style:{flex:'none',width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',border:'none',background:'none',cursor:'pointer',color:'var(--sub)',fontFamily:'inherit',fontSize:fsz||13,lineHeight:1,padding:0}},kid);
+    const svg=(p,w)=>E('svg',{width:w||19,height:w||19,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'},E('path',{d:p}));
+    const mark=str=>String(str||'').split(/(「[^」]*」)/).map((t,i)=>i%2?E('span',{key:i,style:{color:'var(--accent)',fontWeight:600}},t):t);
+    const body=notes
+      ? (d.notes||[]).map(n=>this.wh('div',{marginTop:30},[
+          this.wh('div',{fontSize:fs-2,color:'var(--accent)',fontWeight:700,lineHeight:1.6,marginBottom:12},n.h),
+          ...(n.paras||[]).map(p=>this.wh('div',{fontFamily:serif,fontSize:fs,lineHeight:1.95,color:'var(--text)',marginBottom:14},mark(p))) ]))
+      : [ this.wh('div',{fontFamily:serif,fontSize:fs+2,lineHeight:1.85,color:'var(--text)',marginTop:20},d.one),
+          this.wh('div',{height:1,background:'var(--line)',margin:'28px 0 22px'}),
+          this.wh('div',{fontSize:13,color:'var(--accent)',fontWeight:700,letterSpacing:'.04em',marginBottom:14},'붙잡을 진리'),
+          ...(d.truths||[]).map((t,i)=>this.wh('div',{display:'flex',gap:12,marginBottom:14,fontFamily:serif,fontSize:fs,lineHeight:1.85,color:'var(--text)'},[
+            this.wh('span',{flex:'none',color:'var(--accent)',fontWeight:600},i+1), this.wh('span',{minWidth:0},t) ])) ];
+    return this.wh('div',{position:'fixed',inset:0,zIndex:20,display:'flex',flexDirection:'column',background:'var(--bg)'},[
+      this.wh('div',{flex:'none',background:'var(--bg)',borderBottom:'1px solid var(--line)'},
+        this.wh('div',{display:'flex',alignItems:'center',gap:2,padding:'0 6px 0 2px',height:48,maxWidth:480,margin:'0 auto'},[
+          ib('bk',()=>this.setState({sg:'map',sgShareMsg:''}),'동산으로',svg('M15 18l-6-6 6-6',21)),
+          this.wh('span',{flex:1,minWidth:0,textAlign:'center',fontSize:12.5,color:'var(--accent)',fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'},'DAY '+d.day+' · '+d.title),
+          ib('top',()=>{ if(this._sgScroll) this._sgScroll.scrollTo({top:0,behavior:'smooth'}); },'맨 위로',svg('M12 19V5M5 12l7-7 7 7')),
+          ib('th',()=>this.toggleThemeNow(),'다크모드 전환',svg('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z')),
+          ib('fd',()=>this.fsDown(),'글자 작게','가−',12),
+          ib('fu',()=>this.fsUp(),'글자 크게','가+',16) ])),
+      E('div',{key:'sc-'+d.id+'-'+this.state.sgMode,ref:el=>{ if(el) this._sgScroll=el; },style:{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain'}},
+        this.wh('div',{maxWidth:480,margin:'0 auto',padding:'26px 24px calc(40px + env(safe-area-inset-bottom))',boxSizing:'border-box',wordBreak:'keep-all',overflowWrap:'break-word'},[
+          this.wh('div',{fontSize:12.5,color:'var(--sub)'},d.ref),
+          this.wh('div',{fontFamily:serif,fontSize:fs+5,fontWeight:600,color:'var(--text)',lineHeight:1.45,marginTop:8},d.title),
+          ...body,
+          this.wh('div',{marginTop:36},this.sgProclaimBtn(d)) ])) ]);
+  }
 
 
   ridge(pct) {
@@ -1938,7 +2117,7 @@ class Component extends DCLogic {
     const savePos = p => { if (s.openKey) localStorage.setItem('sp_pos_' + s.openKey, String(p)); };
     const goNext = () => {
       const n = op + 1;
-      if (n >= openPages.length) { this._doneKey = s.openKey; localStorage.removeItem('sp_pos_' + s.openKey); this.markDone(); this.setState({ tab: 'home', openKey: null, openPage: 0, doneMsg: this.doneAllowed() }); return; }
+      if (n >= openPages.length) { this._doneKey = s.openKey; localStorage.removeItem('sp_pos_' + s.openKey); this.markDone(); const back = this.sgTakeReturn(s.openKey); this.setState(Object.assign({ tab: 'home', openKey: null, openPage: 0, doneMsg: this.doneAllowed() }, back || {})); return; }
       savePos(n); this.setState({ openPage: n }); if (this.scroller) this.scroller.scrollTop = 0;
     };
     const goPrev = () => { if (op > 0) { savePos(op - 1); this.setState({ openPage: op - 1 }); if (this.scroller) this.scroller.scrollTop = 0; } };
@@ -1960,16 +2139,21 @@ class Component extends DCLogic {
       weekendIdx = findP('기도의 자리에서 경영하는 자');
     }
     const weekendPrayer = weekendIdx >= 0 ? list[weekendIdx] : null;
-    const setTab = t => () => { this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: t, openKey: null, flowKey: null, flowPlay: false, collapsed: {}, query: '' }); };
+    const setTab = t => () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: t, openKey: null, flowKey: null, flowPlay: false, collapsed: {}, query: '' }); };
     return {
       isHome: s.tab === 'home', isPrayers: s.tab === 'prayers', isSettings: s.tab === 'settings',
       statsMode: !!s.statsMode,
       statsBody: s.statsMode ? this.statsBody() : null,
       isDavid: s.tab === 'david',
+      isSong: s.tab === 'song',
+      songBody: s.tab === 'song' ? this.songBody() : null,
+      goSong: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'song', openKey: null, flowKey: null, flowPlay: false, sg: 'map', sgSel: null }); },
+      tabSongColor: s.tab === 'song' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabSongWeight: s.tab === 'song' ? 600 : 400,
+      ...this.sgHomeVals(),
       isPl: s.tab === 'pl',
       plBody: s.tab === 'pl' ? this.plBody() : null,
       plOverlay: this.plOverlay(),
-      goPl: () => { this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'pl', openKey: null, flowKey: null, flowPlay: false, plv: 'list', plMenu: null, pl: null }); },
+      goPl: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'pl', openKey: null, flowKey: null, flowPlay: false, plv: 'list', plMenu: null, pl: null }); },
       tabPlColor: s.tab === 'pl' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabPlWeight: s.tab === 'pl' ? 600 : 400,
       plOn: !!(s.pl && s.flowKey), plLabel: s.pl ? (s.pl.name + ' · ' + (s.pl.idx + 1) + ' / ' + s.pl.keys.length) : '',
       davidBody: s.tab === 'david' ? this.davidBody() : null,
@@ -2002,7 +2186,7 @@ class Component extends DCLogic {
       clearQuery: () => this.setState({ query: '' }),
       openTitle: open ? open.title : '', openRef: open ? open.ref : '',
       openNote: open && op === 0 ? (open.note || '') : '',
-      isFirstPage: op === 0, chromeOn: s.tab === 'home' ? true : (!open && !flow && !(s.tab === 'david' && (s.dv === 'reader' || s.dv === 'done'))), headerOn: !open && !flow && s.tab !== 'home',
+      isFirstPage: op === 0, chromeOn: s.tab === 'home' ? true : (!open && !flow && !(s.tab === 'david' && (s.dv === 'reader' || s.dv === 'done')) && !(s.tab === 'song' && s.sg === 'read')), headerOn: !open && !flow && s.tab !== 'home',
       navBg: s.tab === 'home' ? hero.fade : 'var(--navbg)',
       navBorder: s.tab === 'home' ? 'transparent' : 'var(--line)',
       isDark: dark, isLight: !dark, doneMsg: !!s.doneMsg,
@@ -2148,7 +2332,7 @@ class Component extends DCLogic {
         if (pl && pl.idx < pl.keys.length - 1) { if (this._plNextTimer) { clearTimeout(this._plNextTimer); this._plNextTimer = null; } this.markDone(); this.plNext(); return; }
         this.setState({ pl: null });
         this._doneKey = this.state.flowKey;
-        this.markDone(); this.stopFlowLoop(); this.requestWake(false); this.saveFlowPos(); this.setState({ tab: 'home', flowKey: null, flowPlay: false, flowSpeedOpen: false, flowAtEnd: false, collapsed: {}, query: '', doneMsg: this.doneAllowed() }); },
+        this.markDone(); this.stopFlowLoop(); this.requestWake(false); this.saveFlowPos(); const back = this.sgTakeReturn(this.state.flowKey); this.setState(Object.assign({ tab: 'home', flowKey: null, flowPlay: false, flowSpeedOpen: false, flowAtEnd: false, collapsed: {}, query: '', doneMsg: this.doneAllowed() }, back || {})); },
       shellPadBottom: open || flow || onHome ? '0px' : '84px', /* 칼럼 읽기는 fixed 오버레이 */
       openBlocks: (openPages[op].blocks || []).map(b => ({ h: b.h, qlines: this.quoteLines(b.lines) })),
       openPageLabel: (op + 1) + ' / ' + openPages.length,
@@ -2212,7 +2396,7 @@ class Component extends DCLogic {
       setLeftHand: setHand('left'), setRightHand: setHand('right'),
       leftHandBg: handed === 'left' ? 'var(--accent)' : 'none', leftHandFg: handed === 'left' ? '#fff' : 'var(--sub)', leftHandBorder: handed === 'left' ? 'var(--accent)' : 'var(--line)',
       rightHandBg: handed === 'right' ? 'var(--accent)' : 'none', rightHandFg: handed === 'right' ? '#fff' : 'var(--sub)', rightHandBorder: handed === 'right' ? 'var(--accent)' : 'var(--line)',
-      closePrayer: () => this.setState({ openKey: null, openPage: 0, collapsed: {}, query: '' }),
+      closePrayer: () => { const back = this.sgTakeReturn(this.state.openKey); this.setState(Object.assign({ openKey: null, openPage: 0, collapsed: {}, query: '' }, back ? { tab: 'song', sg: 'map', sgSel: null } : {})); },
       hourBars, peakHourLabel: peak + '시',
       darkToggleBg: dark ? 'var(--accent)' : '#c9c7c3', darkKnobLeft: dark ? 28 : 4,
       copyAccount: () => { navigator.clipboard && navigator.clipboard.writeText('국민 92311516646'); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600); },
