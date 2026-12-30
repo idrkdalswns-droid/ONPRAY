@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ONPRAY">
-<meta name="theme-color" content="#f7f6f4">
+<meta name="theme-color" content="#fdf9f3">
 <meta name="description" content="지금 함께 깨어 선포하는 동역자들과 매일의 선포 기도문">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ONPRAY">
@@ -25,17 +25,35 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script src="prayers-data.js?v=20261230a"></script>
-<script src="song-data.js?v=20261230a"></script>
-<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8e2b2b"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#f7f6f4"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#f7f6f4"></rect></svg></template>
+<link rel="icon" type="image/png" href="icon-192.png?v=rose1">
+<link rel="apple-touch-icon" href="icon-192.png?v=rose1">
+<script src="prayers-data.js?v=20261230b"></script>
+<script src="song-data.js?v=20261230b"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cd8263"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#fdf9f3"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#fdf9f3"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&amp;family=Noto+Serif+KR:wght@400;600&amp;family=Noto+Serif+Hebrew:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&amp;family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;600&amp;family=Pinyon+Script&amp;family=Noto+Serif+Hebrew:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f6f4;--card:#ffffff;--text:#1d1d1f;--sub:#6e6e73;--line:#e7e5e1;--accent:#8e2b2b;--flame:#d9a441;--navbg:rgba(255,255,255,.92);}
+:root{--bg:#fdf9f3;--card:#fffdfa;--text:#3b2517;--sub:#7a6050;--line:#eee3d5;--accent:#9e5940;--onaccent:#fff;--rose:#b96f51;--cta:radial-gradient(135% 230% at 14% 0%,#ffebce 0,#fad5b1 32%,#eeb99a 66%,#e0a188 100%);--oncta:#4a2618;--flame:#a06f29;--leaf:#67663a;--veil:#f7ede0;--sky:#fbebdd;--navbg:rgba(255,253,250,.92);--dim:rgba(74,48,32,.36);
+--display:'Hahmlet','Noto Serif KR',serif;--serif:'Gowun Batang','Noto Serif KR',serif;--sans:'Noto Sans KR',-apple-system,sans-serif;--script:'Pinyon Script',cursive;}
 .heb{font-family:'Noto Serif Hebrew','Noto Serif KR',serif;direction:rtl;}
-[data-theme="dark"]{--bg:#0e0e10;--card:#1a1a1d;--text:#f2f2f4;--sub:#98989f;--line:#2a2a2e;--accent:#c96a5a;--flame:#e0b05a;--navbg:rgba(18,18,20,.92);}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+[data-theme="dark"]{--bg:#19120d;--card:#241a13;--text:#f4e8d8;--sub:#b29c88;--line:#3a2c21;--accent:#d89a7c;--onaccent:#19120d;--rose:#e3a98c;--cta:radial-gradient(135% 230% at 14% 0%,#f8d6b2 0,#edbd9b 32%,#dea486 66%,#cb8b6f 100%);--oncta:#2a150b;--flame:#e0b05a;--leaf:#a9a777;--veil:#2c2018;--sky:#231912;--navbg:rgba(25,18,13,.92);--dim:rgba(8,6,4,.58);}
+html,body{margin:0;padding:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+.opScript{font-family:var(--script);color:var(--accent);line-height:1.1;}
+.opVine,.opLily{display:block;color:var(--accent);overflow:visible;}
+/* 홈 전면 사진: 사진이 오기 전에도 같은 빛깔의 바탕이 먼저 보인다. 위 하늘에는 잉크 글씨, 아래 풀밭에는 크림 글씨 */
+.hmPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 60%;background:linear-gradient(180deg,#efe6dd 0,#fbe7d6 42%,#cdbfa2 58%,#6f6d45 80%,#4b482a 100%);}
+.hmShade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(38,30,14,.62) 0,rgba(38,30,14,.4) 38%,rgba(38,30,14,0) 100%);pointer-events:none;}
+.hmScript{color:#9e5940;} .hmRef{color:#5a4234;} .hmCount{color:#fffaf2;text-shadow:0 1px 8px rgba(30,22,10,.55);}
+[data-theme="dark"] .hmPhoto{filter:brightness(.5) saturate(.95);}
+[data-theme="dark"] .hmShade{height:100%;background:linear-gradient(to top,rgba(25,18,13,.86) 0,rgba(44,25,13,.44) 42%,rgba(52,29,15,.4) 100%);}
+[data-theme="dark"] .hmScript{color:#e8bda4;} [data-theme="dark"] .hmRef{color:#dccab6;}
+nav button[aria-current="page"] svg,svg.opGold{stroke:url(#opDawn);} [data-theme="dark"] nav button[aria-current="page"] svg,[data-theme="dark"] svg.opGold{stroke:url(#opDawnN);}
+nav button[aria-current="page"] span::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--rose);margin:3px auto -7px;}
+.sgDrop::first-letter{font-family:var(--display);font-weight:500;font-size:3.05em;line-height:.9;float:left;padding:.07em .12em 0 0;color:var(--accent);}
+.sgPlate{margin:0;} .sgPlate img{display:block;width:100%;height:100%;object-fit:cover;background:var(--veil);}
+[data-theme="dark"] .sgPlate img{filter:brightness(.84);}
+.sgCover{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%);}
 a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity:.75;}
 @keyframes flicker{0%,100%{opacity:.9;transform:scale(1)}25%{opacity:.55;transform:scale(.86)}55%{opacity:1;transform:scale(1.12)}80%{opacity:.7;transform:scale(.94)}}
 @keyframes harpPluck{0%{transform:translateX(0)}8%{transform:translateX(2.4px)}16%{transform:translateX(-2.1px)}26%{transform:translateX(1.7px)}36%{transform:translateX(-1.3px)}48%{transform:translateX(.9px)}60%{transform:translateX(-.6px)}74%{transform:translateX(.3px)}100%{transform:translateX(0)}}
@@ -44,27 +62,48 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 @keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
 @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes slowzoom{0%{transform:scale(1.04)}100%{transform:scale(1.14)}}
-@keyframes shimmer{0%,100%{opacity:.72;filter:drop-shadow(0 0 3px rgba(230,183,86,.5))}50%{opacity:1;filter:drop-shadow(0 0 7px rgba(230,183,86,.9))}}
-@keyframes shimmerRed{0%,100%{opacity:.72;filter:drop-shadow(0 0 3px rgba(210,75,75,.5))}50%{opacity:1;filter:drop-shadow(0 0 8px rgba(224,90,90,.95))}}
-@keyframes shimmerWhite{0%,100%{opacity:.78;filter:drop-shadow(0 0 4px rgba(245,241,234,.55))}50%{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,1))}}
-@keyframes floatUp{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
 @keyframes dropIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+/* 기도문 화면은 투명도로만 나타난다: transform 을 쓰면 그 안의 전체 화면 읽기 창이 0.4초 동안 눌린다 */
+@keyframes opFade{from{opacity:0}to{opacity:1}}
 @keyframes sheetUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes lotFloat{from{translate:0 -6px}to{translate:0 7px}}
 @keyframes lotDraw{0%{opacity:.2;transform:scale(.7)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes dvPop{0%{transform:scale(.4);opacity:.3}55%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
-@media (max-height:740px){.heroVerse{display:none;}}
+@media (max-height:480px){.heroVerse{visibility:hidden;}}
 @keyframes sgBloom{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+/* 보이는 크기는 그대로 두고 누르는 범위만 넓힌다 */
+.hit{position:relative;} .hit::after{content:'';position:absolute;inset:-7px;}
+/* 주소창이 보이는 휴대폰처럼 낮은 화면에서는 바탕·문구 선택을 카드 위로 올린다 */
+.shBody{display:flex;flex-direction:column;} .shBody>*{flex:none;}
+@media (max-height:760px){.shCtl{order:-1;margin:0 0 14px !important;}}
+@media (max-width:350px){.hdSub{display:none;} .rdBar{gap:0 !important;} .rdBar>button{width:38px !important;}}
 .wkeep,.wkeep *{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;}
+.wk,.wk *{word-break:keep-all;overflow-wrap:break-word;}
 </style>
 </helmet>
 <div style="max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:{{ shellPadBottom }};">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;"><defs>
+<linearGradient id="opDawn" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#d58f69"></stop><stop offset="1" stop-color="#a85a43"></stop></linearGradient>
+<linearGradient id="opDawnN" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#f6cda6"></stop><stop offset="1" stop-color="#d08a6e"></stop></linearGradient>
+<symbol id="opPetals" viewBox="-12 -12 24 24"><path d="M0-1C-4-4-3.5-10 .3-10.5 4-10 3.5-3.5 0-1zM1-.3C3-5 9-6 10.2-2.8 10.8 1 4.5 2.5 1-.3zM.8.8C5.5 1.5 8 7 5.5 9 2.5 11-.3 5.5.8.8zM-.6 1C-.5 6-4.5 10.5-7 8.3-9.5 5.5-5 1.5-.6 1zM-1 0C-5 2.5-11 0-10.2-3.5-9-7-3-4.5-1 0z"></path></symbol>
+<symbol id="opVine" viewBox="0 0 160 32">
+<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 20C18 10 31 11 45 17S70 26 84 17s27-12 39-4 22 9 33 1"></path><path d="M22 13.5c1-4 4-6.5 7-6M62 23c1 4 5 6 9 4.5M104 10c-1-4 1-6.5 4-7M137 18c1 3 4 5 7 4.5"></path></g>
+<g fill="currentColor" opacity=".55"><path d="M29 7.5c3-3 7-3 9-1-2 3-6 3.5-9 1zM71 27.5c4-1.5 7 0 8 2.5-3 1.5-6.5.5-8-2.5zM17 15c-4 0-7-2-7-5 3 0 6 2 7 5zM120 11c3-4 7-4.5 9-3-1.5 3.5-5 5-9 3zM144 22.5c2.5 1 3.5 3.5 3 5-2.5-.3-3.8-2.5-3-5z"></path></g>
+<g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><use href="#opPetals" x="42" y="7" width="19" height="19" transform="rotate(8 51 16)"></use><use href="#opPetals" x="90" y="9" width="14" height="14" transform="rotate(-17 97 16)"></use><use href="#opPetals" x="104" y="-1" width="10" height="10" transform="rotate(20 109 4)"></use></g>
+<g fill="currentColor"><circle cx="51.5" cy="16.5" r="1.4"></circle><circle cx="97" cy="16" r="1.1"></circle><circle cx="4" cy="20" r=".9"></circle></g>
+</symbol>
+<symbol id="opLily" viewBox="0 0 32 32">
+<g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 31C7.5 26 9.5 22.5 12.5 19.5"></path><path d="M8.6 25.6C5 24.6 2.8 21.8 2.4 18.4c3.4.8 5.8 3 6.8 6.2"></path><path d="M12.5 19.5C13.5 14 16 9 19.5 5.5c1-1.9 3.1-2.9 3.9-1.7-1.2.4-2 1.2-2.4 2.2"></path><path d="M12.5 19.5c5-.5 10-2.5 14-5.7 2.1-.4 3.5.8 2.7 2-.8-.6-2-.8-3-.6"></path><path d="M14 17.5c4-4 8-7 13-8.5 1.8-.4 3 .6 2.4 1.8-1-.4-2-.2-2.8.4-3.6 1.4-8.6 4.4-12.6 6.3"></path><path d="M21 6c1.6 1.2 3 2.2 4.4 3.4M26.2 15.2c.4-1.4.6-2.8.4-4"></path><path d="M18.5 13.2c2-2.6 4.4-4.8 7-6.2M19.6 14.6c2.6-1.4 5.2-2.2 7.8-2.4" stroke-width=".75"></path></g>
+<g fill="currentColor"><circle cx="26" cy="6.6" r=".8"></circle><circle cx="28" cy="12.1" r=".8"></circle></g>
+</symbol>
+</defs></svg>
 
   <sc-if value="{{ headerOn }}" hint-placeholder-val="{{ true }}">
-  <header style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 8px 20px;">
+  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:20px 20px 8px 20px;">
     <button onClick="{{ reloadHome }}" aria-label="홈으로" style="display:flex;align-items:baseline;gap:8px;border:none;background:none;padding:0;cursor:pointer;color:var(--text);font-family:inherit;text-align:left;">
-      <span style="font-size:19px;font-weight:700;letter-spacing:.06em;">ONPRAY</span>
-      <span style="font-size:12px;color:var(--sub);letter-spacing:.04em;">깨어 기도하는 자리</span>
+      <span style="font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.07em;">ONPRAY</span>
+      <span class="hdSub" style="font-family:var(--serif);font-size:13px;color:var(--sub);white-space:nowrap;">깨어 기도하는 자리</span>
     </button>
     <div style="display:flex;align-items:center;gap:2px;">
     <button onClick="{{ toggleBgm }}" aria-label="배경음악" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:{{ barBgmColor }};padding:0;">
@@ -88,11 +127,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   </sc-if>
 
   <sc-if value="{{ bgmSheet }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeBgmSheet }}" style="position:fixed;inset:0;z-index:60;background:rgba(8,7,6,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;">
+    <div onClick="{{ closeBgmSheet }}" style="position:fixed;inset:0;z-index:60;background:var(--dim);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;">
       <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:var(--card);border-radius:0 0 22px 22px;padding:calc(14px + env(safe-area-inset-top)) 20px 18px;animation:dropIn .25s ease;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
           <span style="flex:1;min-width:0;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ bgmTrackTitle }}</span>
-          <button onClick="{{ closeBgmSheet }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
+          <button class="hit" onClick="{{ closeBgmSheet }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
           </button>
         </div>
@@ -118,17 +157,15 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   </sc-if>
 
   <sc-if value="{{ doneMsg }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeDone }}" style="position:fixed;inset:0;z-index:70;background:rgba(8,7,6,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
+    <div onClick="{{ closeDone }}" style="position:fixed;inset:0;z-index:70;background:var(--dim);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
       <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:28px 24px calc(22px + env(safe-area-inset-bottom));animation:riseIn .3s ease;">
         <div style="text-align:center;">
-          <div style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);margin-bottom:16px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
-          </div>
-          <h3 style="font-family:'Noto Serif KR',serif;font-size:21px;font-weight:600;margin:0 0 8px;">선포를 마쳤습니다</h3>
-          <p style="font-size:13.5px;color:var(--sub);margin:0 0 24px;line-height:1.7;">{{ doneLine }}</p>
+          <svg class="opLily" width="58" height="58" viewBox="0 0 32 32" aria-hidden="true" style="margin:0 auto 12px;"><use href="#opLily"></use></svg>
+          <h3 style="font-family:var(--display);font-size:22px;font-weight:600;margin:0 0 8px;">선포를 마쳤습니다</h3>
+          <p style="font-size:13.5px;color:var(--sub);margin:0 0 24px;line-height:1.7;word-break:keep-all;text-wrap:balance;">{{ doneLine }}</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;">
-          <button onClick="{{ openShare }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:none;border-radius:15px;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit;text-align:left;">
+          <button onClick="{{ openShare }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:none;border-radius:15px;background:var(--cta);color:var(--oncta);cursor:pointer;font-family:inherit;text-align:left;">
             <span style="flex:none;display:flex;">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
             </span>
@@ -150,7 +187,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
           </sc-if>
           <button onClick="{{ closeDone }}" style="min-height:46px;display:flex;align-items:center;justify-content:center;border:none;background:none;font-size:13.5px;color:var(--sub);cursor:pointer;font-family:inherit;">다음에 하기</button>
           <button onClick="{{ toggleMute }}" style="min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;border:none;background:none;cursor:pointer;font-family:inherit;padding:0;">
-            <span style="flex:none;width:19px;height:19px;border-radius:5px;border:1px solid {{ muteBorder }};background:{{ muteBg }};display:flex;align-items:center;justify-content:center;color:#fff;">
+            <span style="flex:none;width:19px;height:19px;border-radius:5px;border:1px solid {{ muteBorder }};background:{{ muteBg }};display:flex;align-items:center;justify-content:center;color:var(--onaccent);">
               <sc-if value="{{ muteWeek }}" hint-placeholder-val="{{ false }}">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
               </sc-if>
@@ -164,10 +201,10 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- 읽기 방식 선택 -->
   <sc-if value="{{ chooseOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeChoose }}" style="position:fixed;inset:0;z-index:72;background:rgba(8,7,6,.58);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
+    <div onClick="{{ closeChoose }}" style="position:fixed;inset:0;z-index:72;background:var(--dim);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
       <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:var(--card);border-radius:22px 22px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .28s ease;">
         <div style="width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px;"></div>
-        <p style="font-family:'Noto Serif KR',serif;font-size:16px;color:var(--text);text-align:center;margin:0 0 4px;">어떻게 선포할까요</p>
+        <p style="font-family:var(--display);font-size:18px;font-weight:600;color:var(--text);text-align:center;margin:0 0 4px;">어떻게 선포할까요</p>
         <p style="font-size:12.5px;color:var(--sub);text-align:center;margin:0 0 18px;">읽기 방식을 선택하세요</p>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <button onClick="{{ chooseChapter }}" style="display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:15px;background:none;color:var(--text);cursor:pointer;font-family:inherit;padding:16px 18px;text-align:left;">
@@ -191,13 +228,13 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- 나의 기도문 (즐겨찾기) 시트 -->
   <sc-if value="{{ favSheet }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeFavSheet }}" style="position:fixed;inset:0;z-index:70;background:rgba(8,7,6,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
+    <div onClick="{{ closeFavSheet }}" style="position:fixed;inset:0;z-index:70;background:var(--dim);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
       <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:var(--card);border-radius:22px 22px 0 0;padding:16px 20px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .28s ease;max-height:78vh;overflow-y:auto;-webkit-overflow-scrolling:touch;">
         <div style="width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px;"></div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-          <span style="flex:1;font-family:'Noto Serif KR',serif;font-size:17px;color:var(--text);">나의 기도문</span>
-          <button onClick="{{ closeFavSheet }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
+          <span style="flex:1;font-family:var(--display);font-size:18px;font-weight:600;color:var(--text);">나의 기도문</span>
+          <button class="hit" onClick="{{ closeFavSheet }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
           </button>
         </div>
@@ -206,7 +243,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
             <sc-for list="{{ favItems }}" as="p" hint-placeholder-count="2">
               <div style="display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:13px;padding:0 6px 0 0;">
                 <button onClick="{{ p.choose }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:none;background:none;color:var(--text);cursor:pointer;font-family:inherit;padding:13px 4px 13px 15px;text-align:left;">
-                  <span style="flex:1;min-width:0;font-family:'Noto Serif KR',serif;font-size:15px;line-height:1.45;word-break:keep-all;">{{ p.title }}</span>
+                  <span style="flex:1;min-width:0;font-family:var(--display);font-weight:500;font-size:15px;line-height:1.45;word-break:keep-all;">{{ p.title }}</span>
                 </button>
                 <button onClick="{{ p.toggleFav }}" aria-label="즐겨찾기 해제" style="flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
@@ -227,15 +264,15 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- 새 소식 팝업 (버전당 1회) -->
   <sc-if value="{{ patchOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:75;background:rgba(8,7,6,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:28px;">
-      <div style="width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:riseIn .3s ease;">
+    <div style="position:fixed;inset:0;z-index:75;background:var(--dim);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:28px;">
+      <div style="width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px 18px;box-shadow:0 20px 60px rgba(74,48,32,.22);animation:riseIn .3s ease;">
         <div style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.16em;margin-bottom:8px;text-align:center;">새로워졌습니다</div>
-        <div style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--text);margin-bottom:14px;text-align:center;">이번 업데이트</div>
+        <div style="font-family:var(--display);font-weight:600;font-size:19px;color:var(--text);margin-bottom:14px;text-align:center;">이번 업데이트</div>
         <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
           <sc-for list="{{ patchItems }}" as="it" hint-placeholder-count="3">
             <div style="display:flex;gap:9px;align-items:flex-start;">
               <span style="flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px;"></span>
-              <span style="font-size:13.5px;color:var(--sub);line-height:1.65;">{{ it }}</span>
+              <span class="wkeep" style="font-size:13.5px;color:var(--sub);line-height:1.65;">{{ it }}</span>
             </div>
           </sc-for>
         </div>
@@ -248,37 +285,61 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   <sc-if value="{{ shareOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;">
       <div style="flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px 12px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
-        <span style="flex:1;font-size:15px;font-weight:700;">함께 하자고 전하기</span>
-        <button onClick="{{ closeShare }}" aria-label="닫기" style="flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
+        <span style="flex:1;font-family:var(--display);font-size:17px;font-weight:600;">함께 하자고 전하기</span>
+        <button class="hit" onClick="{{ closeShare }}" aria-label="닫기" style="flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
         </button>
       </div>
-      <div style="flex:1;overflow-y:auto;padding:0 20px 16px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
-        <div ref="{{ cardRef }}" style="position:relative;border-radius:20px;overflow:hidden;background:#0b0a09;aspect-ratio:4/5;">
+      <div class="shBody" style="flex:1;min-height:0;overflow-y:auto;padding:0 20px 16px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
+        <div ref="{{ cardRef }}" style="position:relative;border-radius:20px;overflow:hidden;background:{{ cardBg }};aspect-ratio:4/5;">
+          <sc-if value="{{ cardDawn }}" hint-placeholder-val="{{ true }}">
+            <img src="assets/card-dawn.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(59,37,23,0) 0%,rgba(59,37,23,.62) 100%);"></div>
+            <div style="position:absolute;top:20px;left:22px;right:22px;display:flex;align-items:baseline;justify-content:space-between;">
+              <span style="font-family:'Hahmlet',serif;font-size:15px;font-weight:600;letter-spacing:.14em;color:#3b2517;">ONPRAY</span>
+              <span style="font-family:'Gowun Batang',serif;font-size:12px;color:#7a6050;">{{ shareDate }}</span>
+            </div>
+            <p style="position:absolute;top:58px;left:22px;right:22px;font-family:'Hahmlet',serif;font-size:{{ shareQuoteFs }}px;font-weight:600;line-height:1.58;color:#3b2517;margin:0;word-break:keep-all;text-wrap:balance;text-indent:{{ shareQuoteInd }};">{{ shareQuote }}</p>
+            <div style="position:absolute;left:22px;right:22px;bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+              <span style="font-family:'Gowun Batang',serif;font-size:13px;line-height:1.5;color:#fffaf4;">{{ shareLive }}</span>
+              <span style="font-size:10px;color:rgba(255,250,244,.86);white-space:nowrap;">{{ shareHost }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cardNight }}" hint-placeholder-val="{{ false }}">
           <img src="assets/worship-2x.webp" srcset="assets/worship-1x.webp 1170w, assets/worship-2x.webp 2340w" sizes="440px" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47.5% 40%;filter:grayscale(1) contrast(1.22) brightness(.46);">
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.5) 0%,rgba(8,7,6,.1) 34%,rgba(8,7,6,.88) 100%);"></div>
           <div style="position:absolute;top:20px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-size:12px;font-weight:700;letter-spacing:.18em;color:#fff;">ONPRAY</span>
+            <span style="font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.14em;color:#fff;">ONPRAY</span>
             <span style="font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.5);">{{ shareDate }}</span>
           </div>
           <div style="position:absolute;left:22px;right:22px;bottom:22px;">
             <div style="display:flex;align-items:center;gap:7px;margin-bottom:14px;">
-              <span style="width:6px;height:6px;border-radius:50%;background:#6fd39b;"></span>
+              <span style="width:6px;height:6px;border-radius:50%;background:#c9c493;"></span>
               <span style="font-size:11.5px;color:rgba(255,255,255,.78);">{{ shareLive }}</span>
             </div>
-            <p style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;line-height:1.62;color:#fff;margin:0 0 12px;text-shadow:0 2px 20px rgba(0,0,0,.5);">{{ shareQuote }}</p>
+            <p style="font-family:var(--display);font-size:{{ shareQuoteFs }}px;font-weight:600;line-height:1.62;color:#fff;margin:0 0 12px;word-break:keep-all;text-wrap:balance;text-indent:{{ shareQuoteInd }};text-shadow:0 2px 20px rgba(0,0,0,.5);">{{ shareQuote }}</p>
             <div style="width:22px;height:1px;background:rgba(255,255,255,.4);margin-bottom:10px;"></div>
             <span style="font-size:10.5px;color:rgba(255,255,255,.5);letter-spacing:.04em;">{{ shareHost }}</span>
           </div>
+          </sc-if>
         </div>
-        <div style="display:flex;gap:7px;margin-top:14px;">
+        <div class="shCtl" style="margin-top:14px;">
+        <div style="display:flex;justify-content:center;">
+          <div role="group" aria-label="카드 바탕" style="display:flex;border:1px solid var(--line);border-radius:20px;padding:3px;background:var(--card);">
+            <sc-for list="{{ cardSkins }}" as="k" hint-placeholder-count="2">
+              <button onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-width:72px;min-height:40px;border:none;border-radius:17px;background:{{ k.bg }};color:{{ k.fg }};font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">{{ k.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:10px;">
           <sc-for list="{{ shareTabs }}" as="t" hint-placeholder-count="3">
             <button onClick="{{ t.pick }}" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid {{ t.border }};border-radius:11px;background:none;font-size:12.5px;color:{{ t.color }};font-weight:{{ t.weight }};cursor:pointer;font-family:inherit;">{{ t.label }}</button>
           </sc-for>
         </div>
+        </div>
       </div>
       <div style="flex:none;padding:0 16px calc(18px + env(safe-area-inset-bottom));max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;">
-        <button onClick="{{ doShare }}" style="min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:15px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">
+        <button onClick="{{ doShare }}" style="min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:15px;background:var(--cta);color:var(--oncta);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M12 16V3M7 8l5-5 5 5"></path></svg>
           {{ shareBtnLabel }}
         </button>
@@ -292,11 +353,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- 홈 화면 추가 안내 -->
   <sc-if value="{{ installOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeInstall }}" style="position:fixed;inset:0;z-index:80;background:rgba(8,7,6,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
+    <div onClick="{{ closeInstall }}" style="position:fixed;inset:0;z-index:80;background:var(--dim);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
       <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));animation:riseIn .3s ease;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-          <span style="flex:1;font-size:16px;font-weight:700;">홈 화면에 추가하기</span>
-          <button onClick="{{ closeInstall }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
+          <span style="flex:1;font-family:var(--display);font-size:18px;font-weight:600;">홈 화면에 추가하기</span>
+          <button class="hit" onClick="{{ closeInstall }}" aria-label="닫기" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;padding:0;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
           </button>
         </div>
@@ -309,7 +370,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
             </div>
           </sc-for>
         </div>
-        <button onClick="{{ closeInstall }}" style="width:100%;margin-top:24px;min-height:50px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;">알겠습니다</button>
+        <button onClick="{{ closeInstall }}" style="width:100%;margin-top:24px;min-height:50px;border:none;border-radius:14px;background:var(--cta);color:var(--oncta);font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;">알겠습니다</button>
       </div>
     </div>
   </sc-if>
@@ -317,69 +378,46 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   <!-- ─── 홈 ─── -->
   <sc-if value="{{ statsMode }}" hint-placeholder-val="{{ false }}">{{ statsBody }}</sc-if>
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-  <main style="position:relative;min-height:100dvh;overflow:hidden;background:#090908;animation:riseIn .4s ease;">
-    <!-- 신년특별부흥회 포스터(가로형): 원본 그대로 상단 띠 + 아래로 비친 반사 · 따뜻한 갈색 바탕 -->
-    <div style="position:absolute;inset:0;background:#231912;"></div>
-    <div style="position:absolute;left:0;right:0;top:calc(max(env(safe-area-inset-top),10px) + 46px);display:flex;flex-direction:column;">
-      <img src="assets/revival-hero.webp" alt="겨울도 지나고 비도 그쳤고 — 신년특별부흥회 포스터" style="display:block;width:100%;height:auto;aspect-ratio:1350 / 756;background:#efe3d3;">
-      <div style="position:relative;">
-        <img src="assets/revival-hero.webp" alt="" aria-hidden="true" style="display:block;width:100%;height:auto;aspect-ratio:1350 / 756;transform:scaleY(-1);filter:blur(3px) brightness(.72) saturate(.85);opacity:.62;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 78%);mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 78%);">
-        <div class="heroVerse" style="position:absolute;left:28px;right:28px;top:34%;text-align:center;color:#f3e7d6;text-shadow:0 2px 18px rgba(0,0,0,.55);">
-          <div style="font-family:'Noto Serif KR',serif;font-size:19px;line-height:1.7;font-weight:600;word-break:keep-all;">나의 사랑, 내 어여쁜 자야<br>일어나서 함께 가자</div>
-          <div style="margin-top:8px;font-size:11px;letter-spacing:.14em;color:rgba(243,231,214,.72);">아가 2:10</div>
-        </div>
-      </div>
-    </div>
-    <div style="position:absolute;inset:0;background:{{ heroGrad }};"></div>
-
-    <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(env(safe-area-inset-top),10px) 14px 0 22px;">
-      <button onClick="{{ reloadHome }}" aria-label="홈 새로고침" style="border:none;background:none;padding:0;cursor:pointer;font-size:19px;font-weight:700;letter-spacing:.14em;color:#fff;font-family:inherit;">ONPRAY</button>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button onClick="{{ toggleBgm }}" aria-label="배경음악" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:{{ heroBgmColor }};padding:0;">
+  <main style="position:relative;min-height:100dvh;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;padding-top:max(env(safe-area-inset-top),10px);background:var(--sky);animation:opFade .5s ease;">
+    <img class="hmPhoto" src="assets/home-dawn.webp" alt="동트는 들판에서 베일을 날리며 서 있는 신부의 뒷모습" fetchpriority="high" decoding="sync">
+    <div class="hmShade" aria-hidden="true"></div>
+    <div style="flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 14px 4px 22px;">
+      <button onClick="{{ reloadHome }}" aria-label="홈 새로고침" style="border:none;background:none;padding:0;cursor:pointer;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.12em;color:var(--text);">ONPRAY</button>
+      <button onClick="{{ toggleBgm }}" aria-label="배경음악" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:{{ barBgmColor }};padding:0;">
           <sc-if value="{{ bgmPlaying }}" hint-placeholder-val="{{ false }}">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
           </sc-if>
           <sc-if value="{{ bgmPaused }}" hint-placeholder-val="{{ true }}">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M22 9l-6 6M16 9l6 6"></path></svg>
           </sc-if>
-        </button>
-      </div>
+      </button>
+    </div>
+    <div class="heroVerse" style="flex:1;position:relative;padding:clamp(14px,4.4vh,44px) 24px 18px;">
+      <div class="opScript hmScript" aria-hidden="true" style="font-size:min(27px,7.1vw);margin-bottom:12px;white-space:nowrap;">Arise, my love, and come away</div>
+      <div style="font-family:var(--display);font-size:min(27px,7.2vw);line-height:1.5;font-weight:600;color:var(--text);word-break:keep-all;">나의 사랑, 내 어여쁜 자야<br>일어나서 함께 가자</div>
+      <div class="hmRef" style="font-family:var(--serif);margin-top:10px;font-size:14px;">아가 2:10</div>
     </div>
 
-    <div style="position:absolute;left:24px;right:24px;bottom:calc(86px + env(safe-area-inset-bottom));text-align:center;">
-      <sc-if value="{{ armorOn }}" hint-placeholder-val="{{ false }}">
-        <div style="position:relative;margin:0 -24px 14px;padding:12px 24px 0;">
-          <div style="position:relative;height:56px;margin-bottom:6px;">
-            <sc-for list="{{ armorRow }}" as="a" hint-placeholder-count="6">
-              <span style="position:absolute;left:{{ a.x }}%;top:{{ a.y }}px;transform:translateX(-50%);display:flex;color:{{ a.color }};opacity:{{ a.op }};animation:{{ a.anim }};">
-                <svg width="{{ a.size }}" height="{{ a.size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.d }}"></path></svg>
-              </span>
-            </sc-for>
-          </div>
-        </div>
-      </sc-if>
+    <div style="flex:none;position:relative;padding:0 24px calc(80px + env(safe-area-inset-bottom));text-align:center;">
       <sc-if value="{{ isWeekday }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;gap:10px;">
-          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:54px;min-height:54px;border:1px solid rgba(255,255,255,.28);border-radius:15px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e6b756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:56px;min-height:56px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="opGold" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
           </button>
-          <button onClick="{{ goToday }}" style="flex:1;min-height:54px;border:none;border-radius:15px;background:{{ heroCtaBg }};color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:{{ heroCtaShadow }};word-break:keep-all;padding:8px 12px;">{{ todayCtaLabel }}</button>
+          <button onClick="{{ goToday }}" style="flex:1;min-height:56px;border:none;border-radius:16px;background:var(--cta);color:var(--oncta);font-family:var(--display);font-size:17px;font-weight:600;cursor:pointer;box-shadow:{{ heroCtaShadow }};word-break:keep-all;padding:8px 12px;">{{ todayCtaLabel }}</button>
         </div>
       </sc-if>
       <sc-if value="{{ isWeekend }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;gap:10px;">
-          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:54px;min-height:54px;border:1px solid rgba(255,255,255,.28);border-radius:15px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e6b756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:56px;min-height:56px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="opGold" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
           </button>
-          <button onClick="{{ goWeekend }}" style="flex:1;min-height:54px;border:none;border-radius:15px;background:{{ heroCtaBg }};color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:{{ heroCtaShadow }};white-space:pre-line;line-height:1.3;padding:8px 12px;word-break:keep-all;">{{ weekendCtaLabel }}</button>
+          <button onClick="{{ goWeekend }}" style="flex:1;min-height:56px;border:none;border-radius:16px;background:var(--cta);color:var(--oncta);font-family:var(--display);font-size:17px;font-weight:600;cursor:pointer;box-shadow:{{ heroCtaShadow }};word-break:keep-all;padding:8px 12px;white-space:pre-line;line-height:1.35;">{{ weekendCtaLabel }}</button>
         </div>
       </sc-if>
-      <div style="margin-top:16px;font-size:12px;color:rgba(255,255,255,.5);">오늘 <strong style="color:rgba(255,255,255,.82);font-weight:600;">{{ todayTotal }}명</strong>이 이 자리에서 선포했습니다</div>
-      <sc-if value="{{ songHomeOn }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ songHomeGo }}" style="display:block;max-width:100%;margin:4px auto 0;padding:6px 4px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ songHomeLabel }}</button>
-      </sc-if>
+      <div class="hmCount" style="font-family:var(--serif);margin-top:14px;font-size:14px;">오늘 <strong style="font-weight:700;">{{ todayTotal }}명</strong>이 이 자리에서 선포했습니다</div>
       <sc-if value="{{ streakLabel }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top:6px;font-size:12px;color:#e6b756;font-weight:600;">{{ streakLabel }}</div>
+        <div class="hmCount" style="font-family:var(--serif);margin-top:3px;font-size:13px;font-weight:700;">{{ streakLabel }}</div>
       </sc-if>
     </div>
   </main>
@@ -387,7 +425,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- ─── 기도문 ─── -->
   <sc-if value="{{ isPrayers }}" hint-placeholder-val="{{ false }}">
-  <main style="padding:8px 16px;animation:riseIn .4s ease;">
+  <main style="padding:8px 16px;animation:opFade .4s ease;">
     <sc-if value="{{ noPrayerOpen }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div style="position:relative;display:flex;align-items:center;">
@@ -396,7 +434,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
           </span>
           <input type="search" value="{{ query }}" onChange="{{ setQuery }}" placeholder="기도문 검색" style="width:100%;min-height:48px;box-sizing:border-box;padding:0 42px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font-size:15px;font-family:inherit;">
           <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ clearQuery }}" aria-label="검색어 지우기" style="position:absolute;right:6px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:var(--sub);cursor:pointer;padding:0;">
+            <button class="hit" onClick="{{ clearQuery }}" aria-label="검색어 지우기" style="position:absolute;right:6px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:var(--sub);cursor:pointer;padding:0;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
             </button>
           </sc-if>
@@ -410,8 +448,8 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
               <span style="display:flex;transform:rotate({{ g.rotate }}deg);transition:transform .2s;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
               </span>
-              <span style="flex:1;font-size:13px;font-weight:700;letter-spacing:.1em;">{{ g.label }}</span>
-              <span style="font-size:12px;font-variant-numeric:tabular-nums;">{{ g.count }}</span>
+              <span style="flex:1;font-family:var(--display);font-size:15.5px;font-weight:600;color:var(--text);">{{ g.label }}</span>
+              <span style="font-size:11.5px;font-variant-numeric:tabular-nums;min-width:26px;box-sizing:border-box;text-align:center;padding:3px 7px;border-radius:11px;background:var(--veil);">{{ g.count }}</span>
             </button>
             <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;flex-direction:column;gap:8px;">
@@ -419,11 +457,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
                   <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;">
                     <div style="display:flex;align-items:flex-start;gap:10px;">
                       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
-                        <span style="font-size:16px;font-weight:500;">{{ p.title }}</span>
+                        <span style="font-family:var(--display);font-size:16.5px;font-weight:500;line-height:1.5;word-break:keep-all;">{{ p.title }}</span>
                         <sc-if value="{{ p.resume }}" hint-placeholder-val="{{ false }}">
                           <span style="font-size:12px;color:var(--accent);font-weight:600;">{{ p.resume }}</span>
                         </sc-if>
-                        <span style="font-size:13px;color:var(--sub);line-height:1.6;">{{ p.ref }}</span>
+                        <span class="wkeep" style="font-size:13px;color:var(--sub);line-height:1.6;">{{ p.ref }}</span>
                       </div>
                       <button onClick="{{ p.plAdd }}" aria-label="프레이리스트에 담기" style="flex:none;width:40px;height:40px;margin:-6px 0 0 0;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;color:var(--sub);"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h12M3 12h12M3 18h7"></path><path d="M18 14v6M15 17h6"></path></svg></button>
                       <button onClick="{{ p.toggleFav }}" aria-label="즐겨찾기" style="flex:none;width:40px;height:40px;margin:-6px -6px 0 0;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;">
@@ -460,18 +498,19 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     <sc-if value="{{ flowOpen }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed;inset:0;background:var(--bg);z-index:20;">
         <div id="flowScroller" ref="{{ flowRef }}" onClick="{{ toggleFlow }}" style="position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;cursor:pointer;will-change:scroll-position;overscroll-behavior:contain;">
-          <div style="max-width:480px;margin:0 auto;padding:0 22px;box-sizing:border-box;">
-            <div style="height:150px;"></div>
+          <div class="wkeep" style="max-width:480px;margin:0 auto;padding:0 22px;box-sizing:border-box;">
+            <div style="height:128px;"></div>
             <sc-if value="{{ plOn }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:600;margin:0 0 10px;">{{ plLabel }}</div></sc-if>
-            <h1 style="font-family:'Noto Serif KR',serif;font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;">{{ flowTitle }}</h1>
+            <svg class="opVine" width="120" height="24" viewBox="0 0 160 32" aria-hidden="true" style="margin:0 0 14px -4px;"><use href="#opVine"></use></svg>
+            <h1 style="font-family:var(--display);font-size:25px;font-weight:600;line-height:1.4;margin:0 0 6px;letter-spacing:-.01em;word-break:keep-all;">{{ flowTitle }}</h1>
             <p style="font-size:12.5px;color:var(--sub);margin:0 0 34px;line-height:1.65;">{{ flowNote }}</p>
             <div style="display:flex;flex-direction:column;gap:26px;">
               <sc-for list="{{ flowSecs }}" as="sec" hint-placeholder-count="4">
                 <div>
                   <sc-if value="{{ sec.h }}" hint-placeholder-val="{{ false }}">
-                    <p style="font-size:13px;font-weight:700;color:var(--accent);margin:0 0 12px;letter-spacing:.02em;">{{ sec.h }}</p>
+                    <p style="font-family:var(--display);font-size:15px;font-weight:600;line-height:1.4;color:var(--accent);margin:0 0 12px;">{{ sec.h }}</p>
                   </sc-if>
-                  <div style="font-family:'Noto Serif KR',serif;font-size:{{ prayerFs }}px;line-height:1.95;display:flex;flex-direction:column;gap:16px;">
+                  <div style="font-family:var(--serif);font-size:{{ prayerFs }}px;line-height:1.95;display:flex;flex-direction:column;gap:16px;">
                     <sc-for list="{{ sec.qlines }}" as="para" hint-placeholder-count="4">
                       <p style="margin:0;color:{{ para.c }};">{{ para.t }}</p>
                     </sc-for>
@@ -487,11 +526,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
         <sc-if value="{{ flowPlaying }}" hint-placeholder-val="{{ false }}">
           <div style="position:absolute;left:0;right:0;top:42%;height:62px;border-top:1px solid color-mix(in oklch, var(--accent) 22%, transparent);border-bottom:1px solid color-mix(in oklch, var(--accent) 22%, transparent);background:color-mix(in oklch, var(--accent) 4%, transparent);pointer-events:none;"></div>
         </sc-if>
-        <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:4px;padding:0 8px 0 2px;height:48px;max-width:480px;margin:0 auto;box-sizing:border-box;">
+        <div class="rdBar" style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:4px;padding:0 8px 0 2px;height:48px;max-width:480px;margin:0 auto;box-sizing:border-box;">
           <button onClick="{{ closeFlowView }}" aria-label="목록으로" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;font-family:inherit;padding:0;">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
           </button>
-          <span style="flex:1;min-width:0;font-size:12.5px;color:var(--accent);font-weight:600;white-space:nowrap;">흐름으로 읽기</span>
+          <span style="flex:1;min-width:0;font-size:12.5px;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">흐름으로 읽기</span>
           <button onClick="{{ flowToTop }}" aria-label="맨 위로" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:var(--sub);font-family:inherit;padding:0;">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
           </button>
@@ -527,13 +566,13 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
         </div>
         <div style="position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:456px;margin:0 auto;box-sizing:border-box;">
           <sc-if value="{{ flowSpeedOpen }}" hint-placeholder-val="{{ false }}">
-            <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:4px;animation:riseIn .18s ease;">
+            <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:8px;box-shadow:0 8px 24px rgba(74,48,32,.12);display:flex;flex-direction:column;gap:4px;animation:riseIn .18s ease;">
               <sc-for list="{{ flowSpeedOpts }}" as="opt" hint-placeholder-count="4">
                 <button onClick="{{ opt.pick }}" style="width:100%;min-height:40px;border:none;border-radius:10px;background:{{ opt.bg }};color:{{ opt.fg }};font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;text-align:left;padding:0 14px;">{{ opt.label }}</button>
               </sc-for>
             </div>
           </sc-if>
-          <div style="display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.12);flex-direction:{{ flowRowDir }};">
+          <div style="display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 8px 24px rgba(74,48,32,.1);flex-direction:{{ flowRowDir }};">
             <button onClick="{{ toggleFlow }}" aria-label="자동 스크롤 재생 또는 정지" style="flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--accent);border-radius:50%;background:none;color:var(--accent);cursor:pointer;padding:0;">
               <sc-if value="{{ flowPlaying }}" hint-placeholder-val="{{ false }}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
@@ -552,7 +591,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     </sc-if>
     <sc-if value="{{ prayerOpen }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:20;">
-        <div style="flex:none;display:flex;align-items:center;gap:4px;padding:0 8px 0 2px;height:48px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
+        <div class="rdBar" style="flex:none;display:flex;align-items:center;gap:4px;padding:0 8px 0 2px;height:48px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
           <button onClick="{{ closePrayer }}" aria-label="목록으로" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);cursor:pointer;font-family:inherit;padding:0;">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
           </button>
@@ -591,18 +630,18 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
             </div>
           </div>
         </div>
-        <div ref="{{ scrollerRef }}" onClick="{{ zoneTap }}" onTouchStart="{{ touchStart }}" onTouchEnd="{{ touchEnd }}" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;cursor:pointer;padding:0 20px 6px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
+        <div class="wk" ref="{{ scrollerRef }}" onClick="{{ zoneTap }}" onTouchStart="{{ touchStart }}" onTouchEnd="{{ touchEnd }}" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;cursor:pointer;padding:0 20px 6px;max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;">
           <sc-if value="{{ isFirstPage }}" hint-placeholder-val="{{ true }}">
-            <h1 style="font-family:'Noto Serif KR',serif;font-size:23px;font-weight:600;margin:8px 0 5px;letter-spacing:-.01em;">{{ openTitle }}</h1>
-            <p style="font-size:12.5px;color:var(--sub);margin:0 0 14px;line-height:1.6;">{{ openNote }}</p>
+            <h1 style="font-family:var(--display);font-size:23px;font-weight:600;line-height:1.4;margin:8px 0 6px;letter-spacing:-.01em;">{{ openTitle }}</h1>
+            <p style="font-size:12.5px;color:var(--sub);margin:0 0 20px;line-height:1.6;">{{ openNote }}</p>
           </sc-if>
           <div style="display:flex;flex-direction:column;gap:18px;">
             <sc-for list="{{ openBlocks }}" as="blk" hint-placeholder-count="2">
               <div style="animation:riseIn .3s ease;">
                 <sc-if value="{{ blk.h }}" hint-placeholder-val="{{ false }}">
-                  <p style="font-size:13px;font-weight:700;color:var(--accent);margin:0 0 10px;letter-spacing:.02em;">{{ blk.h }}</p>
+                  <p style="font-family:var(--display);font-size:13.5px;font-weight:600;line-height:1.35;color:var(--accent);margin:0 0 10px;">{{ blk.h }}</p>
                 </sc-if>
-                <div style="font-family:'Noto Serif KR',serif;font-size:{{ prayerFs }}px;line-height:1.85;display:flex;flex-direction:column;gap:13px;">
+                <div style="font-family:var(--serif);font-size:{{ prayerFs }}px;line-height:1.85;display:flex;flex-direction:column;gap:13px;">
                   <sc-for list="{{ blk.qlines }}" as="para" hint-placeholder-count="4">
                     <p style="margin:0;color:{{ para.c }};">{{ para.t }}</p>
                   </sc-for>
@@ -612,7 +651,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
           </div>
         </div>
         <div style="flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));max-width:480px;width:100%;margin:0 auto;box-sizing:border-box;border-top:1px solid var(--line);flex-direction:{{ navRowDir }};">
-          <button onClick="{{ openNext }}" style="flex:1;height:46px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">{{ openNextLabel }}</button>
+          <button onClick="{{ openNext }}" style="flex:1;height:46px;border:none;border-radius:12px;background:var(--cta);color:var(--oncta);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">{{ openNextLabel }}</button>
           <button onClick="{{ openPrevBtn }}" style="width:76px;height:46px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;opacity:{{ openPrevOpacity }};">이전</button>
         </div>
       </div>
@@ -625,7 +664,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   <main style="padding:8px 16px;display:flex;flex-direction:column;gap:16px;animation:riseIn .4s ease;">
 
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
-      <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">배경음악</h2>
+      <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 4px;">배경음악</h2>
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.55;">선포할 때 함께 흐를 음악을 고르세요.<br>읽기 화면 상단에서 바로 멈추고 이어 들을 수 있습니다.</p>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <sc-for list="{{ bgmList }}" as="t" hint-placeholder-count="2">
@@ -671,10 +710,10 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     </section>
 
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
-      <h2 style="font-size:16px;font-weight:700;margin:0 0 14px;">화면 설정</h2>
+      <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 14px;">화면 설정</h2>
       <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
         <span style="font-size:15px;">다크모드 <span style="font-size:12px;color:var(--sub);">새벽·밤 기도용</span></span>
-        <button onClick="{{ toggleTheme }}" style="min-width:56px;min-height:32px;border-radius:16px;border:none;cursor:pointer;background:{{ darkToggleBg }};position:relative;transition:background .25s;">
+        <button class="hit" onClick="{{ toggleTheme }}" role="switch" aria-label="다크모드" aria-checked="{{ isDark }}" style="min-width:56px;min-height:32px;border-radius:16px;border:none;cursor:pointer;background:{{ darkToggleBg }};position:relative;transition:background .25s;">
           <span style="position:absolute;top:4px;left:{{ darkKnobLeft }}px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .25s;box-shadow:0 1px 3px rgba(0,0,0,.3);"></span>
         </button>
       </div>
@@ -698,7 +737,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
         <div style="min-width:0;">
-          <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">비파 줄 소리</h2>
+          <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 4px;">비파 줄 소리</h2>
           <p style="font-size:13px;color:var(--sub);margin:0;line-height:1.55;word-break:keep-all;">다윗의 노래에서 줄을 누를 때 나는 소리</p>
         </div>
         <button onClick="{{ toggleHarpSound }}" role="switch" aria-checked="{{ harpSoundOn }}" aria-label="비파 줄 소리" style="flex:none;width:52px;height:32px;border-radius:16px;border:none;cursor:pointer;padding:3px;background:{{ harpSoundBg }};display:flex;justify-content:{{ harpSoundJustify }};box-sizing:border-box;">
@@ -708,8 +747,8 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     </section>
     </sc-if>
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
-      <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">내 기록 백업</h2>
-      <p style="font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.6;word-break:keep-all;">즐겨찾기 · 프레이리스트 · 전신갑주 · 이어 읽기를 코드로 옮깁니다. 휴대폰을 바꿔도 이어서 쓸 수 있습니다.</p>
+      <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 4px;">내 기록 백업</h2>
+      <p style="font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.6;word-break:keep-all;">즐겨찾기 · 프레이리스트 · 아가서 꽃 · 이어 읽기를 코드로 옮깁니다. 휴대폰을 바꿔도 이어서 쓸 수 있습니다.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button onClick="{{ bkCopy }}" style="min-height:48px;border:1px solid var(--accent);border-radius:12px;background:none;color:var(--accent);font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;">{{ bkCopyLabel }}</button>
         <button onClick="{{ bkToggle }}" style="min-height:48px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;">코드 불러오기</button>
@@ -717,11 +756,11 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
       <sc-if value="{{ bkOpen }}" hint-placeholder-val="{{ false }}">
         <textarea value="{{ bkText }}" onChange="{{ bkSetText }}" placeholder="복사해 둔 코드를 그대로 붙여넣으세요" style="display:block;width:100%;min-height:96px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;font-family:inherit;box-sizing:border-box;resize:vertical;word-break:break-all;"></textarea>
         <sc-if value="{{ bkMsg }}" hint-placeholder-val="{{ false }}"><p style="font-size:12.5px;color:var(--accent);margin:8px 0 0;line-height:1.55;">{{ bkMsg }}</p></sc-if>
-        <button onClick="{{ bkImport }}" style="display:block;width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">불러오기</button>
+        <button onClick="{{ bkImport }}" style="display:block;width:100%;min-height:48px;margin-top:10px;border:none;border-radius:12px;background:var(--cta);color:var(--oncta);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">불러오기</button>
       </sc-if>
     </section>
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
-      <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">앱 공유</h2>
+      <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 4px;">앱 공유</h2>
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;">함께 깨어 기도할 동역자에게 링크를 보내세요</p>
       <button onClick="{{ copyLink }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:1px solid var(--accent);border-radius:12px;background:none;color:var(--accent);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
@@ -741,15 +780,15 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
     </section>
 
     <section style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;">
-      <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">기도문 업데이트 요청</h2>
+      <h2 style="font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 4px;">기도문 업데이트 요청</h2>
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.55;">추가하고 싶은 기도문이나 수정 요청을<br>이메일로 보내 주세요</p>
-      <a href="mailto:idrkdalswns@gmail.com?subject=기도문 업데이트 요청" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;">이메일 보내기</a>
+      <a href="mailto:idrkdalswns@gmail.com?subject=기도문 업데이트 요청" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--cta);color:var(--oncta);font-size:15px;font-weight:600;">이메일 보내기</a>
     </section>
   </main>
   </sc-if>
 
   <sc-if value="{{ isPl }}" hint-placeholder-val="{{ false }}">
-  <main style="position:relative;min-height:100dvh;">{{ plBody }}</main>
+  <main style="position:relative;flex:1;">{{ plBody }}</main>
   </sc-if>
   {{ plOverlay }}
 
@@ -760,30 +799,30 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
 
   <!-- ─── 아가서 ─── -->
   <sc-if value="{{ isSong }}" hint-placeholder-val="{{ false }}">
-  <main style="position:relative;min-height:100dvh;">{{ songBody }}</main>
+  <main style="position:relative;flex:1;">{{ songBody }}</main>
   </sc-if>
 
 
   <!-- ─── 하단 탭 ─── -->
   <sc-if value="{{ chromeOn }}" hint-placeholder-val="{{ true }}">
-  <nav style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:{{ navBg }};backdrop-filter:blur(16px);border-top:1px solid {{ navBorder }};padding-bottom:env(safe-area-inset-bottom);">
-    <button onClick="{{ goHome }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabHomeColor }};font-family:inherit;">
+  <nav style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:{{ navBg }};backdrop-filter:blur(16px);border-top:1px solid {{ navBorder }};padding-bottom:env(safe-area-inset-bottom);transition:background .3s;">
+    <button onClick="{{ goHome }}" aria-current="{{ tabHomeCur }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabHomeColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabHomeWeight }};">홈</span>
     </button>
-    <button onClick="{{ goPrayers }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabPrayColor }};font-family:inherit;">
+    <button onClick="{{ goPrayers }}" aria-current="{{ tabPrayCur }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabPrayColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabPrayWeight }};">기도문</span>
     </button>
-    <button onClick="{{ goSong }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabSongColor }};font-family:inherit;">
+    <button onClick="{{ goSong }}" aria-current="{{ tabSongCur }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabSongColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"></path><path d="M12 12c-3.2 0-5.5-2.6-5.5-7 2.2 0 4 1 5.5 3 1.5-2 3.3-3 5.5-3 0 4.4-2.3 7-5.5 7z"></path><path d="M12 19c-1-2.8-3.2-4-6-4 .4 2.8 2.6 4.3 6 4z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabSongWeight }};">아가서</span>
     </button>
-    <button onClick="{{ goPl }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabPlColor }};font-family:inherit;">
+    <button onClick="{{ goPl }}" aria-current="{{ tabPlCur }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabPlColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h13M3 18h8"></path><path d="M16 15.5v-5l5 2.5z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabPlWeight }};">프레이리스트</span>
     </button>
-    <button onClick="{{ goSettings }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabSetColor }};font-family:inherit;">
+    <button onClick="{{ goSettings }}" aria-current="{{ tabSetCur }}" style="min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabSetColor }};font-family:inherit;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       <span style="font-size:10px;white-space:nowrap;font-weight:{{ tabSetWeight }};">설정</span>
     </button>
@@ -791,7 +830,7 @@ a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent);opacity
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8e2b2b&quot;,&quot;options&quot;:[&quot;#8e2b2b&quot;,&quot;#a34d2e&quot;,&quot;#5a4a8e&quot;,&quot;#2e6e5e&quot;],&quot;section&quot;:&quot;스타일&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9e5940&quot;,&quot;options&quot;:[&quot;#9e5940&quot;,&quot;#a34d2e&quot;,&quot;#5a4a8e&quot;,&quot;#2e6e5e&quot;],&quot;section&quot;:&quot;스타일&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = {
     tab: 'home', theme: localStorage.getItem('sp_theme') || 'light',
@@ -809,17 +848,18 @@ class Component extends DCLogic {
     hours: null, online: null,
     hours2: null,
     dv: 'map', dvSong: null, dvMode: 'page', dvPage: 0, dvPlay: false,
-    sg: 'map', sgSel: null, sgMode: 'core', sgJust: null, sgHint: '', sgShareMsg: ''
+    sg: 'map', sgSel: null, sgMode: 'core', sgJust: null, sgHint: '', sgShareMsg: '',
+    cardSkin: 'dawn'
   };
 
   DB = 'https://onpray-default-rtdb.asia-southeast1.firebasedatabase.app';
 
   componentDidMount() {
-    document.body.dataset.theme = this.state.theme;
+    this.applyTheme(this.state.theme);
     if (/[?&]stats=1/.test(location.search)) { this.setState({ statsMode: true }); this.statsLoad(); }
     const grab = () => { if (window.PRAYER_DATA) { this.weekData = window.PRAYER_DATA; this.forceUpdate(); setTimeout(() => this.openFromLink(), 0); return true; } return false; };
     if (!grab()) { let n = 0; const t = setInterval(() => { if (grab() || ++n > 50) clearInterval(t); }, 100); }
-    // song-data.js가 늦게 도착해도 홈 한 줄과 아가서 탭이 갱신되게 한다
+    // song-data.js가 늦게 도착해도 아가서 탭이 갱신되게 한다
     if (!window.SONG_SERIES) { let m = 0; this._sgWait = setInterval(() => { if (window.SONG_SERIES) { clearInterval(this._sgWait); this.forceUpdate(); } else if (++m > 50) clearInterval(this._sgWait); }, 100); }
     this.cid = localStorage.getItem('sp_cid') || (Math.random().toString(36).slice(2) + Date.now().toString(36));
     localStorage.setItem('sp_cid', this.cid);
@@ -831,6 +871,11 @@ class Component extends DCLogic {
     this.onVis = () => { if (!document.hidden) this.syncLive(); };
     document.addEventListener('visibilitychange', this.onVis);
     this.measure();
+    // 글꼴이 늦게 도착하면 글자 폭이 달라지므로, 장 넘김을 읽는 중일 때만 분량을 다시 나눈다
+    if (document.fonts && document.fonts.addEventListener) {
+      this.onFonts = () => { this._wrapCache = null; clearTimeout(this.fontT); this.fontT = setTimeout(() => { if (this.state.openKey) this.forceUpdate(); }, 120); };
+      document.fonts.addEventListener('loadingdone', this.onFonts);
+    }
     if (!window.htmlToImage) {
       const sc = document.createElement('script');
       sc.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js';
@@ -864,6 +909,7 @@ class Component extends DCLogic {
     window.addEventListener('touchmove', this.onPtrMove, { passive: true });
   }
   componentWillUnmount() {
+    if (this.onFonts) { clearTimeout(this.fontT); document.fonts.removeEventListener('loadingdone', this.onFonts); }
     clearInterval(this.liveTimer); clearTimeout(this.rzT); clearInterval(this.hourTimer); clearInterval(this.posTimer); clearTimeout(this._skT);
     clearInterval(this._sgWait); clearTimeout(this._sgLinkT); clearTimeout(this._sgJustT);
     window.removeEventListener('pagehide', this.onLeave); this.onLeave && this.onLeave();
@@ -913,14 +959,16 @@ class Component extends DCLogic {
   }
   async statsLoad() {
     try {
-      const data = await fetch(this.DB + '/views.json').then(r => r.json());
+      const res = await fetch(this.DB + '/views.json');
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? '집계 서버가 읽기 권한을 거부했습니다 (Firebase 규칙에서 views 읽기가 막혀 있습니다)' : '집계 서버 응답 오류 ' + res.status);
+      const data = await res.json();
       const map = this.statsMap();
       const rows = Object.keys(data || {}).map(k => ({ key: k, n: (data[k] && data[k].n) || 0, title: map[k] || '(삭제/미상) ' + k }));
       rows.sort((a, b) => b.n - a.n);
       // 조회 0인 등록 기도문도 표시
       Object.keys(map).forEach(k => { if (!data || !(k in data)) rows.push({ key: k, n: 0, title: map[k] }); });
       this.setState({ statsRows: rows, statsMode: true });
-    } catch (e) { this.setState({ statsRows: [], statsErr: String(e), statsMode: true }); }
+    } catch (e) { this.setState({ statsRows: [], statsErr: String((e && e.message) || e), statsMode: true }); }
   }
   statsBody() {
     const rows = this.state.statsRows;
@@ -928,6 +976,7 @@ class Component extends DCLogic {
       [this.wh('div', { key: 'a', fontSize: 17, fontWeight: 700, color: 'var(--text)' }, t),
        this.wh('div', { key: 'b', fontSize: 12, color: 'var(--sub)', marginTop: 3 }, s)]);
     if (!rows) return this.wh('div', {}, [H('조회수 통계', '불러오는 중…')]);
+    if (this.state.statsErr) return this.wh('div', { position: 'fixed', inset: 0, background: 'var(--bg)', zIndex: 100 }, [H('조회수를 불러오지 못했습니다', this.state.statsErr)]);
     const total = rows.reduce((a, r) => a + r.n, 0);
     return this.wh('div', { position: 'fixed', inset: 0, background: 'var(--bg)', overflowY: 'auto', zIndex: 100 },
       [ H('조회수 통계', '전체 조회 ' + total.toLocaleString() + '회 · 조회 많은 순 (익명 집계)'),
@@ -984,47 +1033,6 @@ class Component extends DCLogic {
   quoteLines(lines) {
     return (lines || []).map(l => ({ t: l, c: /^[“"]/.test((l || '').trim()) ? 'var(--accent)' : 'inherit' }));
   }
-  armorVals() {
-    const P = [
-      { d: 'M2 9h20v6H2z M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4', n: '진리의 허리띠' },
-      { d: 'M7 4l5 2 5-2 1 6-1 11H8L7 10z M12 6v17', n: '의의 흉배' },
-      { d: 'M6 4h5v9l6 3v4H6z', n: '평안의 복음의 신발' },
-      { d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', n: '믿음의 방패' },
-      { d: 'M4 13a8 8 0 0 1 16 0v5h-4l-1-3h-6l-1 3H4z', n: '구원의 투구' },
-      { d: 'M18 3l3 3-9 9-3-3z M9 12l-6 6 3 3 6-6 M5 16l3 3', n: '성령의 검' }
-    ];
-    const times = this.armorTimes();
-    const count = times.length;
-    const now = Date.now();
-    const oldest = count ? Math.min.apply(null, times) : 0;      // 다음에 만료될 완주
-    const edgeIndex = count ? (count - 1) % 6 : -1;               // 만료 시 강등될 맨 앞 부위
-    const edgeFading = count > 0 && (this.ARMOR_MS - (now - oldest)) < 8 * 3600 * 1000;
-    const crownY = [30, 14, 2, 2, 14, 30], crownS = [17, 19, 22, 22, 19, 17];
-    const TIERS = [
-      { color: '#e6b756', glow: 'shimmer' },      // 1차 · 황금
-      { color: '#d24b4b', glow: 'shimmerRed' },    // 2차 · 붉은빛
-      { color: '#f5f1ea', glow: 'shimmerWhite' }   // 3차 · 흰빛
-    ];
-    const armorRow = P.map((p, i) => {
-      // 단계는 오직 개수로 결정 (부위 0..5 순서로 채워짐: 황금→붉은→흰)
-      let tier = 0;
-      if (count > i + 12) tier = 3;
-      else if (count > i + 6) tier = 2;
-      else if (count > i) tier = 1;
-      const on = tier > 0;
-      const T = on ? TIERS[tier - 1] : null;
-      const fading = on && i === edgeIndex && edgeFading;         // 만료 임박 부위만 흐리게
-      return {
-        d: p.d, x: (16 + (i / 5) * 68).toFixed(1), y: crownY[i], size: crownS[i],
-        color: on ? T.color : 'rgba(255,255,255,.32)',
-        op: fading ? 0.4 : 1,
-        anim: on && !fading
-          ? T.glow + ' ' + (2.6 + i * 0.5).toFixed(1) + 's ease-in-out ' + (i * 0.4).toFixed(1) + 's infinite, floatUp ' + (3.4 + i * 0.6).toFixed(1) + 's ease-in-out ' + (i * 0.5).toFixed(1) + 's infinite'
-          : 'none'
-      };
-    });
-    return { armorOn: true, armorRow, mapTop: 92, mapSide: 10 };
-  }
   prayers() { return window.EXTRA_PRAYERS || []; }
   legacy() {
     return [
@@ -1070,16 +1078,52 @@ class Component extends DCLogic {
   }
   isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
 
+  // 카드에 실제로 쓰인 글자의 글꼴 조각만 골라 이미지에 심는다. (그냥 두면 한글 글꼴 조각 수백 개를 모두 받으려 해서 느리고 실패하기 쉽다)
+  async cardFontCSS(el) {
+    try {
+      const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+      if (!link) return '';
+      this._fontSheet = this._fontSheet || await (await fetch(link.href)).text();
+      const cps = Array.from(new Set(Array.from(el.textContent || ''))).map(c => c.codePointAt(0));
+      const fams = ['Hahmlet', 'Gowun Batang', 'Noto Sans KR', 'Pinyon Script'];
+      const inRange = r => {
+        const m = /^U\+([0-9A-F]+)(?:-([0-9A-F]+))?$/i.exec(r.trim()); if (!m) return true;
+        const a = parseInt(m[1], 16), b = m[2] ? parseInt(m[2], 16) : a;
+        return cps.some(c => c >= a && c <= b);
+      };
+      const faces = (this._fontSheet.match(/@font-face\s*\{[^}]*\}/g) || []).filter(f => {
+        const fam = /font-family:\s*['"]([^'"]+)['"]/.exec(f), ur = /unicode-range:\s*([^;}]+)/.exec(f);
+        return fam && fams.indexOf(fam[1]) >= 0 && (!ur || ur[1].split(',').some(inRange));
+      });
+      const out = await Promise.all(faces.map(async f => {
+        const u = /url\((['"]?)([^'")]+)\1\)/.exec(f); if (!u) return '';
+        const store = this._fontData = this._fontData || {};
+        if (!store[u[2]]) {
+          const blob = await (await fetch(u[2])).blob();
+          store[u[2]] = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+        }
+        return f.replace(u[0], 'url(' + store[u[2]] + ')');
+      }));
+      return out.join('\n');
+    } catch (e) { return ''; }
+  }
   async shareCard(save) {
     const el = this.cardEl;
     const pk = this.state.shareKind === 'prayer' && this._doneKey;
-    const link = pk ? this.prayerLink(pk) : this.siteUrl();
-    const text = pk ? '「' + (this.statsMap()[pk] || '') + '」\n함께 선포해요\n' + link : 'ONPRAY — 깨어 기도하는 자리\n' + link;
-    let file = null;
-    if (el && window.htmlToImage) {
+    const sd = this.state.shareKind === 'song' && this.sgDays().slice(-1)[0];
+    const link = pk ? this.prayerLink(pk) : sd ? this.siteUrl() + '?g=' + encodeURIComponent(sd.id) : this.siteUrl();
+    const text = pk ? '「' + (this.statsMap()[pk] || '') + '」\n함께 선포해요\n' + link : sd ? '아가서 DAY ' + sd.day + ' · ' + sd.title + '\n' + sd.one + '\n' + link : 'ONPRAY — 깨어 기도하는 자리\n' + link;
+    // 직전에 만든 같은 카드가 있으면 그대로 쓴다(아이폰에서 두 번째로 누를 때 곧바로 공유 창이 열리게)
+    const sig = el ? this.state.shareKind + '|' + this.state.cardSkin + '|' + link + '|' + el.textContent : '';
+    let file = this._shareFile && this._shareFile.sig === sig ? this._shareFile.file : null;
+    if (!file && el && window.htmlToImage) {
       try {
-        const blob = await window.htmlToImage.toBlob(el, { pixelRatio: 2, backgroundColor: '#0b0a09' });
-        if (blob) file = new File([blob], 'onpray.png', { type: 'image/png' });
+        const opt = { pixelRatio: 2, backgroundColor: this.state.cardSkin === 'night' ? '#0b0a09' : '#fdf4ea' };
+        const css = await this.cardFontCSS(el);
+        if (css) opt.fontEmbedCSS = css;
+        if (!window.chrome) await window.htmlToImage.toBlob(el, opt); // 사파리 계열은 첫 번째 그림에서 사진이 빠지는 일이 있어 한 번 먼저 그린다
+        const blob = await window.htmlToImage.toBlob(el, opt);
+        if (blob) { file = new File([blob], 'onpray.png', { type: 'image/png' }); this._shareFile = { sig, file }; }
       } catch (e) {}
     }
     if (save) {
@@ -1100,11 +1144,14 @@ class Component extends DCLogic {
         await navigator.clipboard.writeText(text);
         this.flash('shareBtnBusy', '링크를 복사했습니다');
       }
-    } catch (e) {}
+    } catch (e) {
+      // 이미지를 만드는 사이 누른 동작의 유효 시간이 지나면 사파리가 공유 창을 막는다. 이미지는 준비돼 있으니 한 번 더 누르게 안내한다
+      if (e && e.name === 'NotAllowedError') this.flash('shareBtnBusy', '준비됐습니다. 한 번 더 눌러 주세요', 6000);
+    }
   }
-  flash(key, msg) {
+  flash(key, msg, ms) {
     this.setState({ [key]: msg });
-    setTimeout(() => this.setState({ [key]: '' }), 1800);
+    setTimeout(() => this.setState({ [key]: '' }), ms || 1800);
   }
 
   // ── 전신갑주: 완주할 때마다 한 부위, 부위마다 48시간 ──
@@ -1279,11 +1326,11 @@ class Component extends DCLogic {
     for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
     return prefix + h.toString(36);
   }
-  PATCH_VER = '20261230a';
+  PATCH_VER = '20261230b';
   PATCH_NOTES = [
-    "홈이 신년특별부흥회 포스터로, 아가서에 그날의 현장 사진이 들어갔습니다",
-    "새 연재 — 아가서 강해 「겨울도 지나고 비도 그쳤고」 DAY 1이 열렸습니다",
-    "새 기도문 — 더 깊은 차원의 기도로 들어가는 여정에"
+    "앱이 새 옷을 입었습니다. 동트는 들판의 빛깔로 홈과 모든 화면이 바뀌었습니다",
+    "아가서 강해 DAY 2 「말씀의 입맞춤」이 열렸습니다",
+    "아가서 DAY 1에 말씀을 담은 화보가 실렸습니다"
   ];
   // ── 공유 주소: 지금 접속한 주소 그대로 (어느 주소로 들어와도 링크가 살아 있게) ──
   siteUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
@@ -1528,7 +1575,8 @@ class Component extends DCLogic {
   dvToggleScroll(){ const on=!this.state.dvPlay; this.requestWake(on); this.setState({dvPlay:on},()=>{ if(on) this.dvStartScroll(); else this.dvStopScroll(); }); }
   fsUp(){ const f=Math.min(30,this.state.fs+2); localStorage.setItem('sp_fs',f); this.setState({fs:f}); }
   fsDown(){ const f=Math.max(15,this.state.fs-2); localStorage.setItem('sp_fs',f); this.setState({fs:f}); }
-  toggleThemeNow(){ const t=this.state.theme==='dark'?'light':'dark'; localStorage.setItem('sp_theme',t); document.body.dataset.theme=t; this.setState({theme:t}); }
+  applyTheme(t){ document.body.dataset.theme=t; const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',t==='dark'?'#19120d':'#fdf9f3'); }
+  toggleThemeNow(){ const t=this.state.theme==='dark'?'light':'dark'; localStorage.setItem('sp_theme',t); this.applyTheme(t); this.setState({theme:t}); }
   davidBody(){
     const v=this.state.dv;
     let inner;
@@ -1560,14 +1608,6 @@ class Component extends DCLogic {
     if(!window.SONG_SERIES){ if(n<50) this._sgLinkT=setTimeout(()=>this.sgOpenLink(id,n+1),100); return; }
     if(this.sgFind(id)) this.setState({ tab:'song', sg:'map', sgSel:id });
   }
-  sgHomeVals(){
-    const days=this.sgDays();
-    if(!days.length) return { songHomeOn:false, songHomeLabel:'', songHomeGo:()=>{} };
-    const now=new Date();
-    const doy=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,0))/86400000);
-    const d=days.length<window.SONG_SERIES.total?days[days.length-1]:days[doy%days.length];
-    return { songHomeOn:true, songHomeLabel:'아가서 · DAY '+d.day+' — '+d.one+' →', songHomeGo:()=>{ this._songFrom=null; this.setState({ tab:'song', sg:'map', sgSel:d.id }); } };
-  }
   songBody(){
     let v='map', kids;
     try{
@@ -1581,20 +1621,26 @@ class Component extends DCLogic {
     }catch(err){ kids=[this.wh('div',{padding:24,color:'var(--sub)'},String(err))]; }
     return React.createElement('div',{key:'song-'+v,style:{position:'absolute',inset:0}},...kids);
   }
+  // 가지 → 봉오리 → 꽃. 색은 테마마다 다르다 (라이트 = 새벽 들판, 다크 = 밤의 동산)
   sgCellSvg(state){
-    const E=React.createElement;
+    const E=React.createElement, dk=this.state.theme==='dark';
+    const c=dk?{bare:'#a8978a',stem:'#8a9368',leaf:'#7f8d5e',bud:'#d99a80',rib:'#f1cbb8',p1:'#fbeee6',p2:'#efc4ae',eye:'#e0b05a'}
+              :{bare:'#b6a18a',stem:'#7d7a45',leaf:'#99965c',bud:'#d08c70',rib:'#f3d2c2',p1:'#f6d8ca',p2:'#e3a98f',eye:'#a8662f'};
     const path=(k,d,stroke,w,fill)=>E('path',{key:k,d,stroke:stroke||'none',strokeWidth:w||0,fill:fill||'none',strokeLinecap:'round',strokeLinejoin:'round'});
     let parts;
-    if(state==='bare') parts=[ path('s','M16 39 C15 30 18 24 16 13','#a8978a',1.2), path('a','M16 27 C13 24 11 23 9 19','#a8978a',1), path('b','M16.6 21 C19 19 21 18 22 15','#a8978a',1) ];
-    else if(state==='bud') parts=[ path('s','M16 39 C15 31 17 26 16 20','#8a9368',1.4), path('l','M16 31 C12 31 10 28 9.5 25 C13 25 15.5 27 16 31Z',null,0,'#7f8d5e'),
-      path('p','M16 7 C21 11 22 17 16 21 C10 17 11 11 16 7Z',null,0,'#e8a7b4'), path('m','M16 9 C18 13 18 17 16 21','#f6cdd5',1), path('c','M11.5 16 C12 20 14 21.5 16 21.5 C18 21.5 20 20 20.5 16 C18 18 14 18 11.5 16Z',null,0,'#8a9368') ];
-    else parts=[ path('s','M16 39 C15 32 17 28 16 22','#8a9368',1.4), path('l','M16 33 C20 33 22 30 22.500 27 C19 27 16.500 29 16 33Z',null,0,'#7f8d5e'),
-      ...[0,72,144,216,288].map(a=>E('path',{key:'p'+a,d:'M16 15 C10.500 12 10.500 5 16 4 C21.500 5 21.500 12 16 15Z',fill:a%144===0?'#fbeef0':'#f4cdd6',transform:'rotate('+a+' 16 15)'})),
-      E('circle',{key:'c',cx:16,cy:15,r:2.8,fill:'#e6b756'}) ];
-    return E('svg',{width:32,height:40,viewBox:'0 0 32 40','aria-hidden':true,style:{display:'block',overflow:'visible',opacity:state==='bare'?0.42:1,filter:state==='flower'?'drop-shadow(0 0 5px rgba(246,205,213,.55))':'none'}},parts);
+    if(state==='bare') parts=[ path('s','M16 39 C15 30 18 24 16 13',c.bare,1.2), path('a','M16 27 C13 24 11 23 9 19',c.bare,1), path('b','M16.6 21 C19 19 21 18 22 15',c.bare,1) ];
+    else if(state==='bud') parts=[ path('s','M16 39 C15 31 17 26 16 20',c.stem,1.4), path('l','M16 31 C12 31 10 28 9.5 25 C13 25 15.5 27 16 31Z',null,0,c.leaf),
+      path('p','M16 7 C21 11 22 17 16 21 C10 17 11 11 16 7Z',null,0,c.bud), path('m','M16 9 C18 13 18 17 16 21',c.rib,1), path('c','M11.5 16 C12 20 14 21.5 16 21.5 C18 21.5 20 20 20.5 16 C18 18 14 18 11.5 16Z',null,0,c.stem) ];
+    else parts=[ path('s','M16 39 C15 32 17 28 16 22',c.stem,1.4), path('l','M16 33 C20 33 22 30 22.5 27 C19 27 16.5 29 16 33Z',null,0,c.leaf),
+      ...[0,72,144,216,288].map(a=>E('path',{key:'p'+a,d:'M16 15 C10.5 12 10.5 5 16 4 C21.5 5 21.5 12 16 15Z',fill:a%144===0?c.p1:c.p2,stroke:dk?'none':'#c98a6e',strokeWidth:dk?0:.5,transform:'rotate('+a+' 16 15)'})),
+      E('circle',{key:'c',cx:16,cy:15,r:2.8,fill:c.eye}) ];
+    return E('svg',{width:32,height:40,viewBox:'0 0 32 40','aria-hidden':true,style:{display:'block',overflow:'visible',opacity:state==='bare'?(dk?0.42:0.72):1,filter:dk&&state==='flower'?'drop-shadow(0 0 5px rgba(246,205,185,.5))':'none'}},parts);
   }
+  sgVine(k,w,style){ return React.createElement('svg',{key:k,className:'opVine',width:w,height:w/5,viewBox:'0 0 160 32','aria-hidden':true,style:style||null},React.createElement('use',{href:'#opVine'})); }
+  sgKicker(d){ return ['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · '); }
+  sgPlates(d){ return (d&&Array.isArray(d.plates)?d.plates:[]).filter(p=>p&&p.src&&p.w>0&&p.h>0); }
   sgMap(){
-    const S=window.SONG_SERIES, E=React.createElement, total=S.total||S.days.length, read=this.sgReadIds();
+    const S=window.SONG_SERIES, E=React.createElement, total=S.total||S.days.length, read=this.sgReadIds(), dk=this.state.theme==='dark';
     const nRead=S.days.filter(d=>read.indexOf(d.id)>=0).length;
     const cells=Array.from({length:total},(_,i)=>{
       const n=i+1, d=S.days.find(x=>x.day===n);
@@ -1606,39 +1652,49 @@ class Component extends DCLogic {
         onClick:()=>{ if(d) this.setState({sgSel:d.id,sgShareMsg:''}); else this.flash('sgHint','DAY '+n+' · 곧 열립니다'); },
         style:{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-end',gap:4,width:'100%',minWidth:0,minHeight:64,padding:'4px 0',border:'none',background:'none',cursor:'pointer',fontFamily:'inherit'}},[
           E('span',{key:'i',style:{display:'block',animation:bloom?'sgBloom .9s ease':'none'}},this.sgCellSvg(st)),
-          E('span',{key:'l',style:{fontSize:10,fontWeight:600,letterSpacing:'.02em',color:st==='flower'?'#e6b756':(st==='bud'?'rgba(247,244,238,.82)':'rgba(247,244,238,.35)')}},'D'+n) ]);
+          E('span',{key:'l',style:{fontSize:10.5,fontWeight:600,color:st==='flower'?'var(--accent)':(st==='bud'?'var(--text)':'var(--sub)'),opacity:st==='bare'?.75:1}},'D'+n) ]);
     });
     const bloomed=total>0&&nRead>=total;
-    return this.wh('div',{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:56,paddingBottom:90},
+    const last=S.days[S.days.length-1], lp=this.sgPlates(last)[0]||(last&&last.photo?{src:last.photo,focus:'50% '+Math.round((last.face?last.face[1]:.3)*100)+'%'}:null);
+    const latest=!lp?null:E('button',{key:'lt',onClick:()=>this.setState({sgSel:last.id,sgShareMsg:''}),style:{display:'flex',alignItems:'stretch',gap:0,width:'calc(100% - 32px)',margin:'22px 16px 0',padding:0,border:'1px solid var(--line)',borderRadius:20,overflow:'hidden',background:'var(--card)',cursor:'pointer',textAlign:'left',fontFamily:'inherit',color:'var(--text)'}},[
+      E('span',{key:'i',className:'sgPlate',style:{flex:'none',width:'38%',minHeight:172,position:'relative',display:'block'}},E('img',{src:lp.src,alt:'',decoding:'async',onError:e=>{ e.currentTarget.style.visibility='hidden'; },style:{position:'absolute',inset:0,objectPosition:(lp.focus||'50% 60%')}})),
+      this.wh('span',{flex:1,minWidth:0,display:'flex',flexDirection:'column',justifyContent:'center',padding:'18px 18px 16px'},[
+        this.wh('span',{fontSize:11.5,color:'var(--sub)'},this.sgKicker(last)),
+        this.wh('span',{fontFamily:'var(--display)',fontSize:20,fontWeight:600,lineHeight:1.4,marginTop:6},last.title),
+        this.wh('span',{fontFamily:'var(--serif)',fontSize:14,lineHeight:1.7,color:'var(--sub)',marginTop:8},last.one),
+        this.wh('span',{fontSize:13,fontWeight:600,color:'var(--accent)',marginTop:12},'펼쳐 보기') ]) ]);
+    return this.wh('div',{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:4,paddingBottom:110},
       this.wh('div',{maxWidth:480,margin:'0 auto',wordBreak:'keep-all'},[
-        this.wh('div',{padding:'18px 24px 0'},[
-          this.wh('div',{fontSize:12,letterSpacing:'.08em',color:'var(--accent)',fontWeight:600},S.sub),
-          this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:24,color:'var(--text)',fontWeight:600,marginTop:8,lineHeight:1.45},S.title),
-          this.wh('div',{fontSize:13,color:'var(--sub)',marginTop:8,lineHeight:1.7},S.verse) ]),
-        this.wh('div',{margin:'18px 16px 0',borderRadius:24,background:'radial-gradient(110% 80% at 60% 30%,#2a231b 0%,#171411 75%)',padding:'22px 6px 18px',boxSizing:'border-box'},
-          this.wh('div',{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',columnGap:1,rowGap:14},cells)),
-        this.wh('div',{padding:'16px 24px 0',textAlign:'center'},[
-          this.wh('div',{fontSize:14,fontWeight:700,color:'var(--text)'},'꽃 '+nRead+' / '+total),
-          E('div',{'aria-live':'polite',style:{fontSize:13,color:this.state.sgHint?'var(--accent)':'var(--sub)',lineHeight:1.65,whiteSpace:'pre-line',marginTop:6}},
-            this.state.sgHint||(bloomed?'동산이 만개했습니다':'가지를 눌러 그날의 말씀을 여세요\n읽은 날은 꽃으로 남습니다')) ]) ]));
+        this.wh('div',{padding:'14px 24px 0'},[
+          E('div',{key:'s',className:'opScript','aria-hidden':true,style:{fontSize:27,marginLeft:-2}},'The winter is past'),
+          this.wh('div',{fontFamily:'var(--display)',fontSize:27,color:'var(--text)',fontWeight:600,marginTop:8,lineHeight:1.4,letterSpacing:'-.01em'},S.title),
+          this.wh('div',{fontFamily:'var(--serif)',fontSize:14,color:'var(--sub)',marginTop:8,lineHeight:1.75},S.verse),
+          this.wh('div',{fontSize:12.5,color:'var(--accent)',fontWeight:600,marginTop:10},S.sub) ]),
+        this.wh('div',{margin:'18px 16px 0',borderRadius:24,border:'1px solid var(--line)',background:dk?'radial-gradient(110% 80% at 60% 30%,#2f231a 0%,#1d1510 75%)':'radial-gradient(120% 90% at 60% 16%,#fffdfa 0%,#f8efe3 78%)',padding:'20px 6px 16px',boxSizing:'border-box'},
+          this.wh('div',{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',columnGap:1,rowGap:12},cells)),
+        this.wh('div',{padding:'14px 24px 0',textAlign:'center'},[
+          this.wh('div',{fontFamily:'var(--display)',fontSize:16,fontWeight:600,color:'var(--text)'},'꽃 '+nRead+' / '+total),
+          E('div',{key:'h','aria-live':'polite',style:{fontFamily:'var(--serif)',fontSize:13.5,color:this.state.sgHint?'var(--accent)':'var(--sub)',lineHeight:1.65,whiteSpace:'pre-line',marginTop:4}},
+            this.state.sgHint||(bloomed?'동산이 만개했습니다':'가지를 눌러 그날의 말씀을 여세요\n읽은 날은 꽃으로 남습니다')) ]),
+        latest ]));
   }
   // 그날의 현장 스틸 + 제목 레이어. 얼굴 좌표(face=[x,y], 4:5 사진 기준 비율)로 잘림 위치를 계산해 얼굴을 늘 같은 높이에 둔다.
   // 시트 = 16:9 띠(화면 높이 26% 이내), 얼굴은 띠 높이 36% 지점 · 핵심 = 4:5 표지(62% 이내), 30% 지점. 사진이 깨지면 어두운 제목 카드로 남는다.
   sgHero(d,where){
     if(!d||!d.photo) return null;
-    const E=React.createElement, read=where==='read', serif="'Noto Serif KR',serif";
+    const E=React.createElement, read=where==='read', serif='var(--display)';
     const W=Math.min(window.innerWidth||375,480), H=Math.round(Math.min(W*(read?1.25:9/16),(window.innerHeight||812)*(read?0.62:0.26)));
     const f=Array.isArray(d.face)&&d.face.length===2?d.face:[0.5,0.22];
     const v=Math.min(1,0.8*H/W), t=read?0.3:0.36;                 // v = 사진 높이 중 보이는 비율
     const o=v>=1?0:Math.max(0,Math.min(1-v,f[1]-t*v));
     const pos=(f[0]*100).toFixed(1)+'% '+(v>=1?50:o/(1-v)*100).toFixed(1)+'%';
-    const kicker=['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ');
-    return E('div',{key:'hero',style:{position:'relative',width:'calc(100% + 48px)',height:H,margin:read?'-26px -24px 0':'0 -24px 16px',overflow:'hidden',background:'#1d1a17'}},[
+    const kicker=this.sgKicker(d);
+    return E('div',{key:'hero',style:{position:'relative',width:'calc(100% + 48px)',height:H,margin:read?'-26px -24px 0':'0 -24px 16px',overflow:'hidden',background:'#3a2a20'}},[
       E('img',{key:'i',src:d.photo,alt:'',decoding:'async',onError:e=>{ e.currentTarget.style.display='none'; },style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:pos}}),
-      E('div',{key:'g',style:{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(12,10,9,.38) 0%,rgba(12,10,9,0) 20%,rgba(12,10,9,0) '+(read?'62%':'44%')+',rgba(12,10,9,.86) 100%)'}}),
+      E('div',{key:'g',style:{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(48,30,20,.34) 0%,rgba(48,30,20,0) 22%,rgba(48,30,20,0) '+(read?'58%':'40%')+',rgba(48,30,20,.84) 100%)'}}),
       E('div',{key:'m',style:{position:'absolute',top:read?18:12,left:24,right:24,fontSize:10.5,letterSpacing:'.18em',fontWeight:700,color:'rgba(255,255,255,.84)',textShadow:'0 1px 8px rgba(0,0,0,.45)'}},(window.SONG_SERIES&&window.SONG_SERIES.sub)||''),
       E('div',{key:'t',style:{position:'absolute',left:24,right:24,bottom:read?22:14,textShadow:'0 2px 18px rgba(0,0,0,.5)'}},[
-        E('div',{key:'k',style:{fontSize:read?12:11,letterSpacing:'.1em',fontWeight:700,color:'#e6b756'}},kicker),
+        E('div',{key:'k',style:{fontSize:read?12:11,letterSpacing:'.1em',fontWeight:700,color:'#f3d7a6'}},kicker),
         E('div',{key:'h',style:{fontFamily:serif,fontSize:read?this.state.fs+9:23,fontWeight:600,color:'#fff',lineHeight:1.3,marginTop:read?8:4}},d.title) ]) ]);
   }
   sgCanProclaim(d){ return (window.EXTRA_PRAYERS||[]).some(p=>p.title===d.prayerTitle); }
@@ -1650,7 +1706,7 @@ class Component extends DCLogic {
   }
   sgProclaimBtn(d){
     const ok=this.sgCanProclaim(d);
-    return React.createElement('button',{key:'go',disabled:!ok,onClick:()=>this.sgProclaim(d),style:{display:'block',flex:'none',width:'100%',minHeight:52,borderRadius:26,border:'none',background:ok?'var(--accent)':'color-mix(in oklch, var(--accent) 16%, transparent)',color:ok?'#fff':'var(--sub)',fontSize:15,fontWeight:700,cursor:ok?'pointer':'default',fontFamily:'inherit'}},ok?'선포하기':'선포문 준비 중');
+    return React.createElement('button',{key:'go',disabled:!ok,onClick:()=>this.sgProclaim(d),style:{display:'block',flex:'none',width:'100%',minHeight:52,borderRadius:26,border:'none',background:ok?'var(--cta)':'color-mix(in oklch, var(--accent) 16%, transparent)',color:ok?'var(--oncta)':'var(--sub)',fontSize:16,fontWeight:600,cursor:ok?'pointer':'default',fontFamily:'var(--display)'}},ok?'선포하기':'선포문 준비 중');
   }
   sgShare(d){
     const link=this.siteUrl()+'?g='+encodeURIComponent(d.id);
@@ -1666,51 +1722,93 @@ class Component extends DCLogic {
     const B=(k,label,fn)=>React.createElement('button',{key:k,onClick:fn,style:{display:'block',flex:'none',width:'100%',minHeight:52,borderRadius:26,border:'1px solid var(--line)',background:'transparent',color:'var(--text)',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},label);
     const open=mode=>()=>{ this.logView('G_'+d.id); this.setState({sg:'read',sgMode:mode}); };
     return React.createElement(React.Fragment,{key:'sheet'},
-      React.createElement('div',{key:'dim',onClick:close,style:{position:'fixed',inset:0,background:'rgba(20,18,16,.38)',zIndex:90}}),
+      React.createElement('div',{key:'dim',onClick:close,style:{position:'fixed',inset:0,background:'var(--dim)',zIndex:90}}),
       this.wh('div',{position:'fixed',left:0,right:0,bottom:0,zIndex:91,background:'var(--card)',borderRadius:'24px 24px 0 0',padding:'14px 24px calc(28px + env(safe-area-inset-bottom))',maxWidth:480,maxHeight:'90dvh',overflowY:'auto',margin:'0 auto',boxSizing:'border-box',animation:'sheetUp .28s ease',wordBreak:'keep-all'},[
         this.wh('div',{width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 14px'}),
         ...(d.photo ? [this.sgHero(d,'sheet')] : [
-          this.wh('div',{fontSize:12,color:'var(--sub)'},['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · ')),
-          this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:22,color:'var(--text)',fontWeight:600,marginTop:8},d.title) ]),
-        this.wh('div',{fontFamily:"'Noto Serif KR',serif",fontSize:17,color:'var(--text)',lineHeight:1.75,marginTop:d.photo?0:14},d.one),
+          this.wh('div',{fontSize:12,color:'var(--sub)'},this.sgKicker(d)),
+          this.wh('div',{fontFamily:'var(--display)',fontSize:23,color:'var(--text)',fontWeight:600,marginTop:8},d.title) ]),
+        this.wh('div',{fontFamily:'var(--serif)',fontSize:17,color:'var(--text)',lineHeight:1.75,marginTop:d.photo?0:14},d.one),
         this.wh('div',{display:'flex',flexDirection:'column',gap:8,marginTop:20},[
           B('core','1분 · 핵심',open('core')),
           B('notes','10분 · 강해 노트',open('notes')),
           this.sgProclaimBtn(d),
           B('share',this.state.sgShareMsg||'이 날 나누기',()=>this.sgShare(d)) ]) ]));
   }
+  // 화보 한 장. 그림 자리를 미리 잡아 두어 글이 밀리지 않고, 그림이 깨지면 캡션까지 조용히 사라진다.
+  // 가로 그림 = 화면 끝까지 펼침 · 세로 그림 = 좌우로 번갈아 붙이고 빈 쪽에 캡션을 세운다.
+  sgPlate(p,nth,i){
+    const E=React.createElement, wide=p.w>=p.h, right=nth%2===0;
+    const img=E('img',{key:'i',src:p.src,alt:p.alt||'',loading:'lazy',decoding:'async',onError:e=>{ const f=e.currentTarget.closest('figure'); if(f) f.style.display='none'; }});
+    const cap=(st)=>p.cap?E('figcaption',{key:'c',style:Object.assign({fontFamily:'var(--serif)',fontSize:13.5,lineHeight:1.7,color:'var(--sub)'},st)},p.cap):null;
+    if(wide) return E('figure',{key:'pl'+i,className:'sgPlate',style:{margin:'30px -24px 32px'}},[
+      this.wh('div',{aspectRatio:p.w+' / '+p.h,overflow:'hidden'},img), cap({padding:'11px 24px 0',textAlign:right?'right':'left'}) ]);
+    const pic=E('div',{key:'b',style:{flex:'none',width:'66%',aspectRatio:p.w+' / '+p.h,overflow:'hidden'}},img);
+    const side=E('div',{key:'s',style:{flex:1,minWidth:0,display:'flex',alignItems:'flex-end'}},cap({padding:right?'0 14px 2px 24px':'0 24px 2px 14px'}));
+    return E('figure',{key:'pl'+i,className:'sgPlate',style:{display:'flex',margin:'32px -24px 34px'}},right?[side,pic]:[pic,side]);
+  }
   sgRead(){
     const d=this.sgFind(this.state.sgSel); if(!d) return this.sgMap();
     const E=React.createElement, fs=this.state.fs, notes=this.state.sgMode==='notes';
-    const serif="'Noto Serif KR',serif";
+    const serif='var(--serif)', disp='var(--display)';
     const ib=(k,fn,label,kid,fsz)=>E('button',{key:k,onClick:fn,'aria-label':label,style:{flex:'none',width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',border:'none',background:'none',cursor:'pointer',color:'var(--sub)',fontFamily:'inherit',fontSize:fsz||13,lineHeight:1,padding:0}},kid);
     const svg=(p,w)=>E('svg',{width:w||19,height:w||19,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'},E('path',{d:p}));
-    const mark=str=>String(str||'').split(/(「[^」]*」)/).map((t,i)=>i%2?E('span',{key:i,style:{color:'var(--accent)',fontWeight:600}},t):t);
+    const mark=str=>String(str||'').split(/(「[^」]*」)/).map((t,i)=>i%2?E('span',{key:i,style:{color:'var(--accent)',fontWeight:700}},t):t);
+    const script=(k,t,st)=>E('div',{key:k,className:'opScript','aria-hidden':true,style:st},t);
+    // ── 강해 노트: 표지 → 번호가 붙은 글 사이로 화보와 큰 인용 한 줄이 지나간다 ──
+    const plates=notes?this.sgPlates(d):[], cover=plates[0], N=(d.notes||[]).length, pullAt=N>=5?Math.floor(N/2):-1;
+    const over=!!cover&&cover.sky>=0.34, ink=over?'#3b2517':'var(--text)';
+    const head=[
+      script('sc','Song of Songs',{fontSize:30,marginLeft:-2,color:over?'#9e5940':'var(--accent)'}),
+      this.wh('div',{fontSize:12,color:over?'#5a4234':'var(--sub)',marginTop:12},this.sgKicker(d)),
+      this.wh('div',{fontFamily:disp,fontSize:fs+17,fontWeight:600,color:ink,lineHeight:1.3,letterSpacing:'-.015em',marginTop:6},d.title) ];
+    const hide=e=>{ const f=e.currentTarget.closest('figure'); if(f) f.style.display='none'; };
+    const notesTop=over
+      ? [ E('div',{key:'cv',className:'sgPlate',style:{position:'relative',margin:'-26px -24px 0',aspectRatio:cover.w+' / '+cover.h,maxHeight:'84vh',overflow:'hidden',background:'#f8e9db'}},[
+            E('img',{key:'i',src:cover.src,alt:cover.alt||'',decoding:'async',onError:e=>{ e.currentTarget.style.visibility='hidden'; },style:{objectPosition:'50% 100%'}}),
+            this.wh('div',{position:'absolute',left:0,right:0,bottom:0,height:'16%',background:'linear-gradient(180deg,transparent,var(--bg))'}),
+            this.wh('div',{position:'absolute',top:28,left:24,right:24},head) ]),
+          this.wh('div',{fontFamily:serif,fontSize:fs,lineHeight:1.85,color:'var(--text)',marginTop:16},d.one) ]
+      : [ ...head,
+          this.wh('div',{fontFamily:serif,fontSize:fs,lineHeight:1.85,color:'var(--sub)',marginTop:12},d.one),
+          cover?E('figure',{key:'cv',className:'sgPlate sgCover',style:{margin:'-2px -24px 0',aspectRatio:cover.w+' / '+Math.min(cover.h,Math.round(cover.w*1.4)),maxHeight:'74vh',overflow:'hidden'}},
+            E('img',{src:cover.src,alt:cover.alt||'',decoding:'async',onError:hide,style:{objectPosition:cover.focus||'50% 60%'}})):null ];
     const body=notes
-      ? (d.notes||[]).map(n=>this.wh('div',{marginTop:30},[
-          this.wh('div',{fontSize:fs-2,color:'var(--accent)',fontWeight:700,lineHeight:1.6,marginBottom:12},n.h),
-          ...(n.paras||[]).map(p=>this.wh('div',{fontFamily:serif,fontSize:fs,lineHeight:1.95,color:'var(--text)',marginBottom:14},mark(p))) ]))
-      : [ this.wh('div',{fontFamily:serif,fontSize:fs+2,lineHeight:1.85,color:'var(--text)',marginTop:20},d.one),
-          this.wh('div',{height:1,background:'var(--line)',margin:'28px 0 22px'}),
-          this.wh('div',{fontSize:13,color:'var(--accent)',fontWeight:700,letterSpacing:'.04em',marginBottom:14},'붙잡을 진리'),
-          ...(d.truths||[]).map((t,i)=>this.wh('div',{display:'flex',gap:12,marginBottom:14,fontFamily:serif,fontSize:fs,lineHeight:1.85,color:'var(--text)'},[
-            this.wh('span',{flex:'none',color:'var(--accent)',fontWeight:600},i+1), this.wh('span',{minWidth:0},t) ])) ];
+      ? (d.notes||[]).map((n,i)=>{
+          const here=plates.map((p,k)=>[p,plates.slice(1,k).filter(q=>(q.w<q.h)===(p.w<p.h)).length,k]).filter(x=>x[2]>0&&x[0].at===i+1), paras=n.paras||[], out=[];
+          paras.forEach((p,j)=>{
+            out.push(E('p',{key:'p'+j,className:i===0&&j===0?'sgDrop':undefined,style:{fontFamily:serif,fontSize:fs,lineHeight:1.95,color:'var(--text)',margin:'0 0 15px'}},mark(p)));
+            if(j===0) here.forEach(x=>out.push(this.sgPlate(x[0],x[1],x[2])));
+          });
+          return this.wh('section',{marginTop:i===0?38:46,clear:'both'},[
+            script('n',String(i+1).padStart(2,'0'),{fontSize:25,marginLeft:-1}),
+            this.wh('div',{fontFamily:disp,fontSize:fs+4,color:'var(--text)',fontWeight:600,lineHeight:1.45,margin:'4px 0 14px'},n.h),
+            ...out,
+            i===pullAt-1?this.wh('div',{margin:'40px 0 6px',textAlign:'center'},[
+              this.sgVine('v',118,{margin:'0 auto 18px'}),
+              this.wh('div',{fontFamily:disp,fontWeight:500,fontSize:fs+6,lineHeight:1.62,color:'var(--accent)',padding:'0 6px',textWrap:'balance'},d.one) ]):null ]); })
+      : [ this.wh('div',{fontFamily:disp,fontWeight:500,fontSize:fs+5,lineHeight:1.65,color:'var(--text)',marginTop:24},d.one),
+          this.sgVine('v',118,{margin:'26px 0 24px -3px'}),
+          this.wh('div',{fontFamily:disp,fontSize:17,color:'var(--accent)',fontWeight:600,marginBottom:18},'붙잡을 진리'),
+          ...(d.truths||[]).map((t,i)=>this.wh('div',{display:'flex',gap:14,marginBottom:20,fontFamily:serif,fontSize:fs,lineHeight:1.85,color:'var(--text)'},[
+            script('n',String(i+1),{flex:'none',width:16,fontSize:27,textAlign:'center'}), this.wh('span',{minWidth:0},t) ])) ];
     return this.wh('div',{position:'fixed',inset:0,zIndex:20,display:'flex',flexDirection:'column',background:'var(--bg)'},[
       this.wh('div',{flex:'none',background:'var(--bg)',borderBottom:'1px solid var(--line)'},
         this.wh('div',{display:'flex',alignItems:'center',gap:2,padding:'0 6px 0 2px',height:48,maxWidth:480,margin:'0 auto'},[
           ib('bk',()=>this.setState({sg:'map',sgShareMsg:''}),'동산으로',svg('M15 18l-6-6 6-6',21)),
-          this.wh('span',{flex:1,minWidth:0,textAlign:'center',fontSize:12.5,color:'var(--accent)',fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'},'DAY '+d.day+' · '+d.title),
+          this.wh('span',{flex:1,minWidth:0,textAlign:'center',fontFamily:serif,fontSize:13.5,color:'var(--accent)',fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'},'DAY '+d.day+' · '+d.title),
           ib('top',()=>{ if(this._sgScroll) this._sgScroll.scrollTo({top:0,behavior:'smooth'}); },'맨 위로',svg('M12 19V5M5 12l7-7 7 7')),
-          ib('th',()=>this.toggleThemeNow(),'다크모드 전환',svg('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z')),
+          ib('th',()=>this.toggleThemeNow(),'다크모드 전환',svg(this.state.theme==='dark'?'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4':'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z')),
           ib('fd',()=>this.fsDown(),'글자 작게','가−',12),
           ib('fu',()=>this.fsUp(),'글자 크게','가+',16) ])),
-      E('div',{key:'sc-'+d.id+'-'+this.state.sgMode,ref:el=>{ if(el) this._sgScroll=el; },style:{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain'}},
+      E('div',{key:'sc-'+d.id+'-'+this.state.sgMode,ref:el=>{ if(el) this._sgScroll=el; },style:{flex:1,minHeight:0,overflowY:'auto',overflowX:'hidden',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain'}},
         this.wh('div',{maxWidth:480,margin:'0 auto',padding:'26px 24px calc(40px + env(safe-area-inset-bottom))',boxSizing:'border-box',wordBreak:'keep-all',overflowWrap:'break-word'},[
-          ...(!notes && d.photo ? [this.sgHero(d,'read')] : [
+          ...(notes ? notesTop : d.photo ? [this.sgHero(d,'read')] : [
             this.wh('div',{fontSize:12.5,color:'var(--sub)'},d.ref),
-            this.wh('div',{fontFamily:serif,fontSize:fs+5,fontWeight:600,color:'var(--text)',lineHeight:1.45,marginTop:8},d.title) ]),
+            this.wh('div',{fontFamily:disp,fontSize:fs+5,fontWeight:600,color:'var(--text)',lineHeight:1.45,marginTop:8},d.title) ]),
           ...body,
-          this.wh('div',{marginTop:36},this.sgProclaimBtn(d)) ])) ]);
+          this.sgVine('end',132,{margin:'44px auto 0'}),
+          this.wh('div',{marginTop:26},this.sgProclaimBtn(d)) ])) ]);
   }
 
 
@@ -1768,19 +1866,6 @@ class Component extends DCLogic {
     localStorage.setItem('sp_favs', JSON.stringify(a)); this.forceUpdate();
   }
 
-  heroChoice() {
-    // 2026-12-29: 일본(Promised Land) 포스터 3장 순환 종료 → 신년특별부흥회 포스터 1장
-    return {
-      img: 'assets/revival-hero.webp',
-      grad: 'linear-gradient(180deg,rgba(35,25,18,0) 0%,rgba(35,25,18,0) 52%,rgba(35,25,18,.55) 70%,#231912 88%)',
-      fade: '#231912',
-      ctaBg: '#9b3a2c',
-      ctaShadow: '0 10px 26px rgba(0,0,0,.35)'
-    };
-  }
-
-
-
   // ═══ 프레이리스트 ═══
   plLoad(){ try{ const a=JSON.parse(localStorage.getItem('sp_playlists')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
   plSave(a){ localStorage.setItem('sp_playlists',JSON.stringify(a)); this.forceUpdate(); }
@@ -1827,9 +1912,9 @@ class Component extends DCLogic {
   }
   plTop(){ const go=()=>{ const el=document.getElementById('flowScroller'); if(el){ el.scrollTop=0; this.flowEl=el; } }; go(); requestAnimationFrame(go); setTimeout(go,80); setTimeout(go,300); }
   plCover(name,size){
-    const tones=['#4a2a26','#5a2a2a','#2e2b27','#463424','#3a2f3a'];
+    const tones=['#f3dccb','#eadcc3','#e2ddc4','#f1d6cc','#e9dccf'];
     const t=String(name||'?'); let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))>>>0;
-    return this.wh('div',{flex:'none',width:size,height:size,borderRadius:size>80?16:9,background:tones[h%tones.length],display:'flex',alignItems:'center',justifyContent:'center',color:'rgba(255,255,255,.9)',fontFamily:"'Noto Serif KR',serif",fontSize:size>80?42:18},t.slice(0,1));
+    return this.wh('div',{flex:'none',width:size,height:size,borderRadius:size>80?16:9,background:tones[h%tones.length],display:'flex',alignItems:'center',justifyContent:'center',color:'#6b3f2b',fontFamily:'var(--display)',fontSize:size>80?42:18},t.slice(0,1));
   }
   plRow(key,left,title,sub,right,onClick){
     return React.createElement('div',{key,onClick,style:{minHeight:64,display:'flex',alignItems:'center',gap:14,padding:'8px 24px',cursor:onClick?'pointer':'default',boxSizing:'border-box'}},
@@ -1838,20 +1923,20 @@ class Component extends DCLogic {
           sub?this.wh('div',{key:'b',fontSize:12,color:'var(--sub)',marginTop:3},sub):null ]), right||null ]);
   }
   plAddBtn(on,onClick){
-    return React.createElement('button',{key:'add',onClick:e=>{e.stopPropagation();onClick();},'aria-label':on?'빼기':'담기',style:{flex:'none',width:32,height:32,borderRadius:'50%',border:on?'none':'1.5px solid var(--line)',background:on?'var(--accent)':'transparent',color:on?'#fff':'var(--sub)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:on?13:18,fontWeight:on?700:300,cursor:'pointer',padding:0,fontFamily:'inherit'}},on?'✓':'+');
+    return React.createElement('button',{key:'add',className:'hit',onClick:e=>{e.stopPropagation();onClick();},'aria-label':on?'빼기':'담기',style:{flex:'none',width:32,height:32,borderRadius:'50%',border:on?'none':'1.5px solid var(--line)',background:on?'var(--accent)':'transparent',color:on?'var(--onaccent)':'var(--sub)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:on?13:18,fontWeight:on?700:300,cursor:'pointer',padding:0,fontFamily:'inherit'}},on?'✓':'+');
   }
   plTitleBar(t,right){ return this.wh('div',{key:'tb',padding:'20px 24px 14px',display:'flex',alignItems:'center',justifyContent:'space-between',maxWidth:480,margin:'0 auto',boxSizing:'border-box'},[
-    this.wh('span',{key:'t',fontFamily:"'Noto Serif KR',serif",fontSize:24,color:'var(--text)',fontWeight:600},t), right||null ]); }
-  plWrap(kids){ return this.wh('div',{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:56,paddingBottom:90},
+    this.wh('span',{key:'t',fontFamily:'var(--display)',fontSize:24,color:'var(--text)',fontWeight:600},t), right||null ]); }
+  plWrap(kids){ return this.wh('div',{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:0,paddingBottom:100},
     [ React.createElement('div',{key:'in',ref:el=>{ if(el) this.plScroller=el.parentNode; },style:{maxWidth:480,margin:'0 auto'}},kids) ]); }
   plList(){
     const a=this.plLoad();
-    const plus=React.createElement('button',{key:'p',onClick:()=>this.setState({plNaming:true,plNameVal:''}),'aria-label':'새 프레이리스트',style:{width:38,height:38,borderRadius:'50%',border:'none',background:'var(--text)',color:'var(--bg)',fontSize:22,fontWeight:300,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}},'+');
+    const plus=React.createElement('button',{key:'p',onClick:()=>this.setState({plNaming:true,plNameVal:''}),'aria-label':'새 프레이리스트',style:{width:38,height:38,borderRadius:'50%',border:'none',background:'var(--cta)',color:'var(--oncta)',fontSize:22,fontWeight:300,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}},'+');
     const rows = a.length ? a.map(p=>this.plRow(p.id,this.plCover(p.name,50),p.name,'기도문 '+p.keys.length+'개'+(p.keys.length?' · '+this.plTotal(p)+'분':''),this.wh('span',{key:'c',color:'var(--sub)',fontSize:18},'›'),()=>this.plGo({plv:'detail',plId:p.id})))
       : [ this.wh('div',{key:'e',padding:'40px 32px',textAlign:'center'},[
-            this.wh('div',{key:'a',fontFamily:"'Noto Serif KR',serif",fontSize:19,color:'var(--text)',lineHeight:1.6,whiteSpace:'pre-line'},'매일 드리는 기도를\n하나로 묶어 두세요'),
+            this.wh('div',{key:'a',fontFamily:'var(--display)',fontSize:19,color:'var(--text)',lineHeight:1.6,whiteSpace:'pre-line'},'매일 드리는 기도를\n하나로 묶어 두세요'),
             this.wh('div',{key:'b',fontSize:13,color:'var(--sub)',marginTop:10,lineHeight:1.7},'한 번 누르면 순서대로 이어서 선포합니다.'),
-            React.createElement('button',{key:'c',onClick:()=>this.setState({plNaming:true,plNameVal:''}),style:{marginTop:26,height:50,padding:'0 30px',borderRadius:25,border:'none',background:'var(--accent)',color:'#fff',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'새 프레이리스트 만들기') ]) ];
+            React.createElement('button',{key:'c',onClick:()=>this.setState({plNaming:true,plNameVal:''}),style:{marginTop:26,height:50,padding:'0 30px',borderRadius:25,border:'none',background:'var(--cta)',color:'var(--oncta)',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'새 프레이리스트 만들기') ]) ];
     return this.plWrap([ this.plTitleBar('프레이리스트', a.length?plus:null), ...rows ]);
   }
   plDetail(){
@@ -1869,11 +1954,11 @@ class Component extends DCLogic {
     const back=React.createElement('button',{key:'bk',onClick:()=>this.plGo({plv:'list'}),style:{border:'none',background:'none',color:'var(--sub)',fontSize:14,cursor:'pointer',padding:'18px 24px 0',fontFamily:'inherit'}},'‹ 프레이리스트');
     const head=this.wh('div',{key:'hd',padding:'22px 24px 18px',display:'flex',flexDirection:'column',alignItems:'center'},[
       this.plCover(p.name,140),
-      this.wh('div',{key:'t',fontFamily:"'Noto Serif KR',serif",fontSize:24,color:'var(--text)',fontWeight:600,marginTop:20,textAlign:'center',wordBreak:'keep-all'},p.name),
+      this.wh('div',{key:'t',fontFamily:'var(--display)',fontSize:24,color:'var(--text)',fontWeight:600,marginTop:20,textAlign:'center',wordBreak:'keep-all'},p.name),
       this.wh('div',{key:'m',fontSize:13,color:'var(--sub)',marginTop:6},'기도문 '+n+'개'+(n?' · '+this.plTotal(p)+'분':'')) ]);
     const act=this.wh('div',{key:'ac',display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 24px 12px'},[
-      React.createElement('button',{key:'del',onClick:()=>{ if(confirm('이 프레이리스트를 삭제할까요?')){ this.plSave(this.plLoad().filter(x=>x.id!==p.id)); this.plGo({plv:'list'}); } },style:{border:'none',background:'none',color:'var(--sub)',fontSize:13,cursor:'pointer',padding:0,fontFamily:'inherit'}},'삭제'),
-      React.createElement('button',{key:'pl',disabled:!n,onClick:()=>this.plPlay(p.id,0),'aria-label':'선포 시작',style:{width:62,height:62,borderRadius:'50%',border:'none',background:'var(--accent)',color:'#fff',fontSize:20,paddingLeft:4,cursor:n?'pointer':'default',opacity:n?1:.35,boxShadow:'0 8px 22px color-mix(in oklch, var(--accent) 35%, transparent)'}},'▶') ]);
+      React.createElement('button',{key:'del',className:'hit',onClick:()=>{ if(confirm('이 프레이리스트를 삭제할까요?')){ this.plSave(this.plLoad().filter(x=>x.id!==p.id)); this.plGo({plv:'list'}); } },style:{border:'none',background:'none',color:'var(--sub)',fontSize:13,cursor:'pointer',padding:'8px 8px 8px 0',fontFamily:'inherit'}},'삭제'),
+      React.createElement('button',{key:'pl',disabled:!n,onClick:()=>this.plPlay(p.id,0),'aria-label':'선포 시작',style:{width:62,height:62,borderRadius:'50%',border:'none',background:'var(--cta)',color:'var(--oncta)',fontSize:20,paddingLeft:4,cursor:n?'pointer':'default',opacity:n?1:.35,boxShadow:'0 8px 22px color-mix(in oklch, var(--accent) 35%, transparent)'}},'▶') ]);
     const add=React.createElement('button',{key:'ad',onClick:()=>this.plGo({plv:'add'}),style:{display:'block',margin:'10px 24px 24px',width:'calc(100% - 48px)',height:48,borderRadius:24,border:'1px solid var(--line)',background:'var(--card)',color:'var(--text)',fontSize:14,cursor:'pointer',fontFamily:'inherit'}},'+ 기도문 담기');
     return this.plWrap([ back, head, act, ...rows, add ]);
   }
@@ -1883,7 +1968,7 @@ class Component extends DCLogic {
     const cat=[{key:'TODAY'}].concat((this._plCatalog||[]).map(k=>({key:k})));
     const items=cat.map(c=>({key:c.key,info:this.plInfo(c.key)})).filter(x=>x.info && (!q || x.info.title.indexOf(q)>=0));
     const top=this.wh('div',{key:'top',display:'flex',alignItems:'center',justifyContent:'space-between',padding:'18px 24px 4px'},[
-      this.wh('span',{key:'a',fontFamily:"'Noto Serif KR',serif",fontSize:20,color:'var(--text)',fontWeight:600,wordBreak:'keep-all'},p.name+'에 담기'),
+      this.wh('span',{key:'a',fontFamily:'var(--display)',fontSize:20,color:'var(--text)',fontWeight:600,wordBreak:'keep-all'},p.name+'에 담기'),
       React.createElement('button',{key:'b',onClick:()=>this.plGo({plv:'detail',plQ:''}),style:{border:'none',background:'none',color:'var(--accent)',fontSize:15,fontWeight:600,cursor:'pointer',padding:0,fontFamily:'inherit'}},'완료') ]);
     const search=React.createElement('input',{key:'sr',value:this.state.plQ||'',onChange:e=>this.setState({plQ:e.target.value}),placeholder:'기도문 검색',style:{display:'block',margin:'14px 24px 10px',width:'calc(100% - 48px)',height:44,borderRadius:22,border:'none',background:'color-mix(in oklch, var(--text) 6%, transparent)',padding:'0 18px',fontSize:15,color:'var(--text)',boxSizing:'border-box',fontFamily:'inherit',outline:'none'}});
     return this.plWrap([ top, search, ...items.map(x=>this.plRow(x.key,null,x.info.title,x.info.sub,this.plAddBtn(p.keys.indexOf(x.key)>=0,()=>this.plToggleKey(p.id,x.key)),()=>this.plToggleKey(p.id,x.key))) ]);
@@ -1892,24 +1977,24 @@ class Component extends DCLogic {
     const make=()=>{ const id=this.plCreate((this.state.plNameVal||'').trim()); this.setState({plNaming:false,tab:'pl',plv:'add',plId:id,plQ:'', plSheetKey:null}); };
     const fromKey=this.state.plSheetKey;
     const makeWith=()=>{ const id=this.plCreate((this.state.plNameVal||'').trim()); this.plUpdate(id,p=>p.keys.push(fromKey)); this.setState({plNaming:false,plSheetKey:null,toast:'담았습니다'}); };
-    return [ React.createElement('div',{key:'dim',onClick:()=>this.setState({plNaming:false}),style:{position:'fixed',inset:0,background:'rgba(20,18,16,.38)',zIndex:90}}),
+    return [ React.createElement('div',{key:'dim',onClick:()=>this.setState({plNaming:false}),style:{position:'fixed',inset:0,background:'var(--dim)',zIndex:90}}),
       this.wh('div',{key:'sh',position:'fixed',left:0,right:0,bottom:0,zIndex:91,background:'var(--card)',borderRadius:'24px 24px 0 0',padding:'14px 24px calc(30px + env(safe-area-inset-bottom))',maxWidth:480,margin:'0 auto',boxSizing:'border-box'},[
         this.wh('div',{key:'g',width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 24px'}),
-        this.wh('div',{key:'t',fontFamily:"'Noto Serif KR',serif",fontSize:20,color:'var(--text)',fontWeight:600,textAlign:'center'},'프레이리스트 이름'),
+        this.wh('div',{key:'t',fontFamily:'var(--display)',fontSize:20,color:'var(--text)',fontWeight:600,textAlign:'center'},'프레이리스트 이름'),
         React.createElement('input',{key:'i',autoFocus:true,value:this.state.plNameVal||'',onChange:e=>this.setState({plNameVal:e.target.value}),placeholder:'예: 아침의 자리',style:{display:'block',width:'100%',margin:'24px 0 8px',padding:'0 0 12px',border:'none',borderBottom:'2px solid var(--text)',background:'transparent',fontSize:20,color:'var(--text)',textAlign:'center',outline:'none',fontFamily:'inherit',boxSizing:'border-box'}}),
         this.wh('div',{key:'s',fontSize:12,color:'var(--sub)',textAlign:'center',marginBottom:26},'언제 드리는 기도인지로 이름 지으면 찾기 쉽습니다'),
-        React.createElement('button',{key:'c',onClick:fromKey?makeWith:make,style:{display:'block',width:'100%',height:52,borderRadius:26,border:'none',background:'var(--accent)',color:'#fff',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'만들기') ]) ];
+        React.createElement('button',{key:'c',onClick:fromKey?makeWith:make,style:{display:'block',width:'100%',height:52,borderRadius:26,border:'none',background:'var(--cta)',color:'var(--oncta)',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'만들기') ]) ];
   }
   plPickSheet(){
     const k=this.state.plSheetKey; const a=this.plLoad(); const inf=this.plInfo(k);
-    return [ React.createElement('div',{key:'dim',onClick:()=>this.setState({plSheetKey:null}),style:{position:'fixed',inset:0,background:'rgba(20,18,16,.38)',zIndex:90}}),
+    return [ React.createElement('div',{key:'dim',onClick:()=>this.setState({plSheetKey:null}),style:{position:'fixed',inset:0,background:'var(--dim)',zIndex:90}}),
       this.wh('div',{key:'sh',position:'fixed',left:0,right:0,bottom:0,zIndex:91,background:'var(--card)',borderRadius:'24px 24px 0 0',padding:'14px 0 calc(24px + env(safe-area-inset-bottom))',maxWidth:480,margin:'0 auto',maxHeight:'75vh',overflowY:'auto'},[
         this.wh('div',{key:'g',width:36,height:4,borderRadius:2,background:'var(--line)',margin:'0 auto 18px'}),
         this.wh('div',{key:'k',padding:'0 24px',fontSize:12.5,color:'var(--sub)'},inf?inf.title:''),
-        this.wh('div',{key:'t',padding:'4px 24px 10px',fontFamily:"'Noto Serif KR',serif",fontSize:19,color:'var(--text)',fontWeight:600},'프레이리스트에 담기'),
+        this.wh('div',{key:'t',padding:'4px 24px 10px',fontFamily:'var(--display)',fontSize:19,color:'var(--text)',fontWeight:600},'프레이리스트에 담기'),
         ...a.map(p=>this.plRow(p.id,this.plCover(p.name,44),p.name,'기도문 '+p.keys.length+'개',this.plAddBtn(p.keys.indexOf(k)>=0,()=>this.plToggleKey(p.id,k)),()=>this.plToggleKey(p.id,k))),
         this.plRow('new',this.wh('span',{key:'i',flex:'none',width:44,height:44,borderRadius:9,border:'1.5px dashed var(--line)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,color:'var(--sub)'},'+'),'새 프레이리스트','',null,()=>this.setState({plNaming:true,plNameVal:''})),
-        React.createElement('button',{key:'d',onClick:()=>this.setState({plSheetKey:null}),style:{display:'block',margin:'12px 24px 0',width:'calc(100% - 48px)',height:50,borderRadius:25,border:'none',background:'var(--accent)',color:'#fff',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'완료') ]) ];
+        React.createElement('button',{key:'d',onClick:()=>this.setState({plSheetKey:null}),style:{display:'block',margin:'12px 24px 0',width:'calc(100% - 48px)',height:50,borderRadius:25,border:'none',background:'var(--cta)',color:'var(--oncta)',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}},'완료') ]) ];
   }
   plBody(){
     const v=this.state.plv||'list'; let inner;
@@ -1925,7 +2010,6 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
-    const hero = this.heroChoice();
     const accent = this.props.accentColor ?? null;
     if (accent) document.documentElement.style.setProperty('--accent', accent);
     const list = this.prayers();
@@ -1941,20 +2025,31 @@ class Component extends DCLogic {
     // 캔버스로 실제 글자 폭을 재서 픽셀 단위로 페이지를 채운다 (글자수 추정 금지)
     if (!this._ctx) this._ctx = document.createElement('canvas').getContext('2d');
     const ctx = this._ctx;
-    ctx.font = "400 " + s.fs + "px 'Noto Serif KR', serif";
+    ctx.font = "400 " + s.fs + "px 'Gowun Batang', 'Noto Serif KR', serif";
     const LINE_H = s.fs * 1.85, PARA_GAP = 13;
+    const wrapCache = this._wrapCache = this._wrapCache && this._wrapCache.size < 4000 ? this._wrapCache : new Map();
+    const wrapN = (font, text, W) => {
+      const key = font + '|' + W + '|' + text;
+      const hit = wrapCache.get(key); if (hit) return hit;
+      const old = ctx.font; ctx.font = font;
+      const max = W - 0.5, sp = ctx.measureText(' ').width;
+      let n = 1, x = 0;
+      String(text).split(/\s+/).filter(Boolean).forEach(w => {
+        const ww = ctx.measureText(w).width;
+        if (x && x + sp + ww <= max) { x += sp + ww; return; }
+        if (x) n++;
+        if (ww <= max) { x = ww; return; }
+        const k = Math.ceil(ww / max); n += k - 1; x = ww - (k - 1) * max; // 한 줄보다 긴 낱말은 글자 단위로 끊긴다
+      });
+      ctx.font = old; wrapCache.set(key, n); return n;
+    };
     const budget = Math.max(LINE_H * 2, boxH - 8);
-    const HEAD_U = Math.round(s.fs * 0.87 * 1.4) + 10;   // 섹션 제목 높이
+    const headU = h => wrapN("600 13.5px 'Hahmlet', serif", h, boxW) * 13.5 * 1.35 + 10;   // 섹션 제목 높이
     const GAP_U = 18;                                     // 블록 사이 간격
     // 첫 장 머리(제목 + 설명) 높이를 실제 줄바꿈으로 계산한다
-    const titleU = note => {
-      if (!this._nctx) this._nctx = document.createElement('canvas').getContext('2d');
-      const n = this._nctx;
-      n.font = "400 13px 'Noto Sans KR', sans-serif";
-      const noteLines = note ? Math.max(1, Math.ceil(n.measureText(note).width / boxW)) : 0;
-      return Math.round(23 * 1.4) + 10 + (noteLines ? noteLines * Math.round(13 * 1.65) + 18 : 0);
-    };
-    const lineU = line => Math.max(1, Math.ceil(ctx.measureText(line).width / boxW)) * LINE_H + PARA_GAP;
+    const titleU = (title, note) => 14 + wrapN("600 23px 'Hahmlet', serif", title || '', boxW) * 23 * 1.4 + (note ? wrapN("400 12.5px 'Noto Sans KR', sans-serif", note, boxW) * 12.5 * 1.6 : 0) + 20;
+    const bodyFont = ctx.font;
+    const lineU = line => wrapN(bodyFont, line, boxW) * LINE_H + PARA_GAP;
     // 균등 배분: 그리디로 필요한 최소 장수를 구한 뒤, 그 장수에 맞춰 목표치를 낮춰 재배치
     const pack = (secs, cap0, capN) => {
       const pages = [];
@@ -1964,12 +2059,12 @@ class Component extends DCLogic {
       const limit = () => capN;
       secs.forEach((sec, si) => {
         let part = 0, blk = null;
-        const pushBlock = () => { blk = { h: sec.h ? sec.h + (part ? ' (계속)' : '') : '', lines: [] }; cur.blocks.push(blk); used += (cur.blocks.length > 1 ? GAP_U : 0) + (sec.h ? HEAD_U : 0); part++; };
+        const pushBlock = () => { blk = { h: sec.h ? sec.h + (part && !/\(계속\)\s*$/.test(sec.h) ? ' (계속)' : '') : '', lines: [] }; cur.blocks.push(blk); used += (cur.blocks.length > 1 ? GAP_U : 0) + (sec.h ? headU(blk.h) : 0); part++; };
         pushBlock();
         sec.lines.forEach(line => {
           const u = lineU(line);
           if (used + u > limit() && (blk.lines.length || cur.blocks.length > 1)) {
-            if (!blk.lines.length) cur.blocks.pop();
+            if (!blk.lines.length) { cur.blocks.pop(); part = 0; } // 제목만 남은 블록은 다음 장으로 넘기되 '(계속)'을 붙이지 않는다
             newPage(); pushBlock();
           }
           blk.lines.push(line); used += u;
@@ -1978,18 +2073,18 @@ class Component extends DCLogic {
       });
       return pages.filter(p => p.blocks.length);
     };
-    const paginate = (secs, note) => {
-      const T = titleU(note);
+    const paginate = (secs, note, title) => {
+      const T = titleU(title, note);
       const first = pack(secs, T, budget);
       if (first.length < 2) return first;
       let total = T;
-      secs.forEach((sec, i) => { if (sec.h) total += HEAD_U; if (i) total += GAP_U; sec.lines.forEach(l => { total += lineU(l); }); });
+      secs.forEach((sec, i) => { if (sec.h) total += headU(sec.h); if (i) total += GAP_U; sec.lines.forEach(l => { total += lineU(l); }); });
       const target = Math.min(budget, Math.max(budget * 0.72, total / first.length + LINE_H * 0.5));
       const balanced = pack(secs, T, target);
       return balanced.length <= first.length ? balanced : first;
     };
     const notes = (window.DAY_NOTES) || {};
-    const weekReading = di => { const d = wd.DAYS[di]; return { title: '보혈 선포 기도문 · ' + d.day, ref: '', note: notes[d.day] || '', pages: paginate([...wd.INTRO, ...d.sections, ...wd.CONCLUSION], notes[d.day] || '') }; };
+    const weekReading = di => { const d = wd.DAYS[di]; const title = '보혈 선포 기도문 · ' + d.day; return { title, ref: '', note: notes[d.day] || '', pages: paginate([...wd.INTRO, ...d.sections, ...wd.CONCLUSION], notes[d.day] || '', title) }; };
     const q = (s.query || '').trim().toLowerCase();
     const collapsed = s.collapsed || {};
     const bodyOf = secs => secs.map(x => (x.h || '') + ' ' + x.lines.join(' ')).join(' ').toLowerCase();
@@ -2040,7 +2135,7 @@ class Component extends DCLogic {
     this._plCatalog = list.slice().reverse().map(p => this.keyFor('s', p.title)).concat(w2l.map(p => this.keyFor('l', p.title)), week.map(p => this.keyFor('e', p.title)));
     if (s.openKey && keyMap[s.openKey]) {
       const m = keyMap[s.openKey];
-      open = { title: m.title, ref: m.ref, note: m.note, pages: paginate(m.secs, (m.ref || '') + ' ' + (m.note || '')) };
+      open = { title: m.title, ref: m.ref, note: m.note, pages: paginate(m.secs, m.note || '', m.title) };
     }
     // 흐름 읽기용: 키로 섹션 원본을 찾는다
     const sectionsFor = k => {
@@ -2051,10 +2146,11 @@ class Component extends DCLogic {
     if (flow) this._flowChars = flow.secs.reduce((n, sec) => n + (sec.h ? sec.h.length : 0) + sec.lines.reduce((m, l) => m + l.length, 0), 0);
     // ── 공유 카드 문구 ──
     const doneP = this._doneKey && keyMap[this._doneKey];
+    const songDay = this.sgDays().slice(-1)[0];
     const kinds = [
       ...(doneP ? [{ id: 'prayer', label: '이 기도문', q: '「' + doneP.title + '」' }] : []),
       { id: 'today', label: '오늘의 선포', q: wd && !isWeekend ? wd.DAYS[todayIdx].sections[0].lines[0] : (list[0] ? list[0].sections[0].lines[0] : '') },
-      { id: 'armor', label: '전신갑주', q: (week[0] || list[0]) ? (week[0] || list[0]).sections[0].lines[0] : '' }
+      ...(songDay ? [{ id: 'song', label: '아가서 DAY ' + songDay.day, q: songDay.one }] : [])
     ];
     const kind = kinds.find(k => k.id === s.shareKind) || kinds[0];
     const shareQuote = kind.q || '';
@@ -2133,8 +2229,7 @@ class Component extends DCLogic {
     const setHand = h => () => { localStorage.setItem('sp_hand', h); this.setState({ handed: h }); };
     const dark = s.theme === 'dark';
     const onHome = s.tab === 'home' && !s.openKey && !s.flowKey;
-    const navDark = s.tab === 'home';
-    const navActive = navDark ? '#e6b756' : 'var(--accent)';
+    const tabOn = t => ({ color: s.tab === t ? 'var(--accent)' : 'var(--sub)', weight: s.tab === t ? 600 : 400, cur: s.tab === t ? 'page' : 'false' });
     // 주말 고정 배정: 토·일 모두 '기도의 자리에서 경영하는 자'
     const findP = t => list.findIndex(p => p.title === t);
     let weekendIdx = -1;
@@ -2142,7 +2237,8 @@ class Component extends DCLogic {
       weekendIdx = findP('기도의 자리에서 경영하는 자');
     }
     const weekendPrayer = weekendIdx >= 0 ? list[weekendIdx] : null;
-    const setTab = t => () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: t, openKey: null, flowKey: null, flowPlay: false, collapsed: {}, query: '' }); };
+    const toTop = () => window.scrollTo(0, 0); // 앞 탭에서 내려 둔 위치가 새 탭에 남지 않게
+    const setTab = t => () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: t, openKey: null, flowKey: null, flowPlay: false, collapsed: {}, query: '' }, toTop); };
     return {
       isHome: s.tab === 'home', isPrayers: s.tab === 'prayers', isSettings: s.tab === 'settings',
       statsMode: !!s.statsMode,
@@ -2150,18 +2246,17 @@ class Component extends DCLogic {
       isDavid: s.tab === 'david',
       isSong: s.tab === 'song',
       songBody: s.tab === 'song' ? this.songBody() : null,
-      goSong: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'song', openKey: null, flowKey: null, flowPlay: false, sg: 'map', sgSel: null }); },
-      tabSongColor: s.tab === 'song' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabSongWeight: s.tab === 'song' ? 600 : 400,
-      ...this.sgHomeVals(),
+      goSong: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'song', openKey: null, flowKey: null, flowPlay: false, sg: 'map', sgSel: null }, toTop); },
+      tabSongColor: tabOn('song').color, tabSongWeight: tabOn('song').weight, tabSongCur: tabOn('song').cur,
       isPl: s.tab === 'pl',
       plBody: s.tab === 'pl' ? this.plBody() : null,
       plOverlay: this.plOverlay(),
-      goPl: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'pl', openKey: null, flowKey: null, flowPlay: false, plv: 'list', plMenu: null, pl: null }); },
-      tabPlColor: s.tab === 'pl' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabPlWeight: s.tab === 'pl' ? 600 : 400,
+      goPl: () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'pl', openKey: null, flowKey: null, flowPlay: false, plv: 'list', plMenu: null, pl: null }, toTop); },
+      tabPlColor: tabOn('pl').color, tabPlWeight: tabOn('pl').weight, tabPlCur: tabOn('pl').cur,
       plOn: !!(s.pl && s.flowKey), plLabel: s.pl ? (s.pl.name + ' · ' + (s.pl.idx + 1) + ' / ' + s.pl.keys.length) : '',
       davidBody: s.tab === 'david' ? this.davidBody() : null,
       goDavid: () => { this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'david', openKey: null, flowKey: null, flowPlay: false, dv: 'map', dvSong: null, dvSel: null, dvOne: null }); },
-      tabDavidColor: s.tab === 'david' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabDavidWeight: s.tab === 'david' ? 600 : 400,
+      tabDavidColor: tabOn('david').color, tabDavidWeight: tabOn('david').weight,
       homeBgRef: (el) => {
         if (!el) return;
         const IDS = ['GEN-001','GEN-002','GEN-003','GEN-004','GEN-005','GEN-006','GEN-007','GEN-008','GEN-009','GEN-010','GEN-011','GEN-013','GEN-014','GEN-015','GEN-016','GEN-017','GEN-018','GEN-019','GEN-020','GEN-021','GEN-022','GEN-023','GEN-024','GEN-025','GEN-027','GEN-028','GEN-029','GEN-030','GEN-031','GEN-032','GEN-033','GEN-034','GEN-035','GEN-036','GEN-073'];
@@ -2172,10 +2267,9 @@ class Component extends DCLogic {
         el.style.filter = 'contrast(1.05) brightness(.6) saturate(1.02)';
       },
       themeIcon: dark ? '☀︎' : '☾',
-      toggleTheme: () => { const t = dark ? 'light' : 'dark'; localStorage.setItem('sp_theme', t); document.body.dataset.theme = t; this.setState({ theme: t }); },
+      toggleTheme: () => this.toggleThemeNow(),
       liveCount: s.live, todayTotal: hours.reduce((a, b) => a + b, 0),
-      liveDotColor: s.online === false ? '#c9c7c3' : '#d90f34',
-      ...this.armorVals(),
+      liveDotColor: s.online === false ? 'var(--line)' : 'var(--accent)',
       liveLine: s.online === null ? '집계를 불러오는 중입니다' : (s.online === false ? '집계 서버에 연결할 수 없습니다' : null),
       liveOk: s.online === true,
       candles,
@@ -2190,7 +2284,7 @@ class Component extends DCLogic {
       openTitle: open ? open.title : '', openRef: open ? open.ref : '',
       openNote: open && op === 0 ? (open.note || '') : '',
       isFirstPage: op === 0, chromeOn: s.tab === 'home' ? true : (!open && !flow && !(s.tab === 'david' && (s.dv === 'reader' || s.dv === 'done')) && !(s.tab === 'song' && s.sg === 'read')), headerOn: !open && !flow && s.tab !== 'home',
-      navBg: s.tab === 'home' ? hero.fade : 'var(--navbg)',
+      navBg: 'var(--navbg)',
       navBorder: s.tab === 'home' ? 'transparent' : 'var(--line)',
       isDark: dark, isLight: !dark, doneMsg: !!s.doneMsg,
       muteWeek: !!s.muteWeek,
@@ -2210,7 +2304,7 @@ class Component extends DCLogic {
       installSteps: this.isIOS()
         ? [{ n: '1', text: '화면 아래 공유 버튼을 누릅니다' }, { n: '2', text: '목록에서 "홈 화면에 추가"를 찾습니다' }, { n: '3', text: '오른쪽 위 "추가"를 누르면 끝입니다' }]
         : [{ n: '1', text: '오른쪽 위 메뉴(⋮)를 누릅니다' }, { n: '2', text: '"홈 화면에 추가"를 선택합니다' }, { n: '3', text: '"설치"를 누르면 끝입니다' }],
-      openShare: () => this.setState({ doneMsg: false, shareOpen: true, shareKind: this._doneKey ? 'prayer' : 'today' }),
+      openShare: () => { this.setState({ doneMsg: false, shareOpen: true, shareKind: this._doneKey ? 'prayer' : 'today' }); setTimeout(() => { if (this.cardEl) this.cardFontCSS(this.cardEl); }, 300); },
       closeShare: () => this.setState({ shareOpen: false }),
       shareOpen: !!s.shareOpen, installOpen: !!s.installOpen,
       cardRef: el => { if (el) this.cardEl = el; },
@@ -2218,7 +2312,15 @@ class Component extends DCLogic {
       shareLive: '지금 ' + s.live + '명이 함께 깨어 있습니다',
       shareHost: this.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''),
       shareQuote: shareQuote,
+      shareQuoteInd: shareQuote.charAt(0) === '「' ? '-.42em' : '0',
+      shareQuoteFs: shareQuote.length > 96 ? 15 : shareQuote.length > 64 ? 17 : 20,
       shareTabs: shareTabs,
+      cardDawn: s.cardSkin !== 'night', cardNight: s.cardSkin === 'night',
+      cardBg: s.cardSkin === 'night' ? '#0b0a09' : '#fdf4ea',
+      cardSkins: [{ id: 'dawn', label: '새벽' }, { id: 'night', label: '밤' }].map(k => ({
+        label: k.label, on: s.cardSkin === k.id ? 'true' : 'false', pick: () => this.setState({ cardSkin: k.id }),
+        bg: s.cardSkin === k.id ? 'var(--cta)' : 'transparent', fg: s.cardSkin === k.id ? 'var(--oncta)' : 'var(--sub)'
+      })),
       doShare: () => this.shareCard(false),
       saveCard: () => this.shareCard(true),
       shareBtnLabel: s.shareBtnBusy || '카카오톡 · 문자로 보내기',
@@ -2228,7 +2330,7 @@ class Component extends DCLogic {
         title: t.title, artist: t.artist || '', selected: s.bgm === t.id,
         weight: s.bgm === t.id ? 600 : 400,
         border: s.bgm === t.id ? 'var(--accent)' : 'var(--line)',
-        bg: s.bgm === t.id ? 'color-mix(in oklch, var(--accent) 7%, transparent)' : 'none',
+        bg: s.bgm === t.id ? 'var(--veil)' : 'none',
         iconColor: s.bgm === t.id ? 'var(--accent)' : 'var(--sub)',
         pick: () => this.bgmPick(t.id)
       })),
@@ -2236,7 +2338,6 @@ class Component extends DCLogic {
       bgmColor: s.bgmPlay ? 'var(--accent)' : 'var(--sub)',
       bgmStatus: s.bgmPlay ? '재생 중입니다' : '멈춰 있습니다',
       bgmBtnLabel: s.bgmPlay ? '일시정지' : '재생',
-      heroBgmColor: s.bgmPlay ? '#e6b756' : 'rgba(255,255,255,.5)',
       bgmSheet: s.bgmSheet, stopProp: e => e.stopPropagation(),
       openBgmSheet: () => {
         if (s.bgm === 'none') { const t = this.tracks().find(x => x.file); if (t) this.bgmPick(t.id); }
@@ -2260,11 +2361,11 @@ class Component extends DCLogic {
         this.setState({ bgmPlay: !s.bgmPlay }, () => this.bgmSync());
       },
       goHome: setTab('home'), goPrayers: setTab('prayers'), goSettings: setTab('settings'),
-      heroImg: hero.img, heroGrad: hero.grad, heroCtaBg: hero.ctaBg, heroCtaShadow: hero.ctaShadow,
+      heroCtaShadow: dark ? '0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28)' : '0 8px 22px rgba(60,34,14,.26), inset 0 1px 0 rgba(255,255,255,.65)',
       reloadHome: () => location.reload(),
-      tabHomeColor: s.tab === 'home' ? '#e6b756' : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabHomeWeight: s.tab === 'home' ? 600 : 400,
-      tabPrayColor: s.tab === 'prayers' ? navActive : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabPrayWeight: s.tab === 'prayers' ? 600 : 400,
-      tabSetColor: s.tab === 'settings' ? (navDark ? '#e6b756' : 'var(--accent)') : (navDark ? 'rgba(255,255,255,.78)' : 'var(--sub)'), tabSetWeight: s.tab === 'settings' ? 600 : 400,
+      tabHomeColor: tabOn('home').color, tabHomeWeight: tabOn('home').weight, tabHomeCur: tabOn('home').cur,
+      tabPrayColor: tabOn('prayers').color, tabPrayWeight: tabOn('prayers').weight, tabPrayCur: tabOn('prayers').cur,
+      tabSetColor: tabOn('settings').color, tabSetWeight: tabOn('settings').weight, tabSetCur: tabOn('settings').cur,
       streakLabel: this.streak() > 1 ? this.streak() + '일 연속 선포 중입니다' : '',
       fontDownColor: s.fs <= 15 ? 'var(--line)' : 'var(--sub)',
       fontUpColor: s.fs >= 30 ? 'var(--line)' : 'var(--sub)',
@@ -2278,8 +2379,8 @@ class Component extends DCLogic {
       flowSpeedCur: ({ 240: '느리게', 340: '조금 느리게', 440: '보통', 540: '빠르게', 640: '매우 빠르게' })[s.flowSpeed] || '보통',
       flowFinishDisabled: !s.flowAtEnd,
       flowFinishLabel: (s.pl && s.pl.idx < s.pl.keys.length - 1) ? '다음 기도문' : '선포 마쳤습니다',
-      flowFinishBg: s.flowAtEnd ? 'var(--accent)' : 'color-mix(in oklch, var(--accent) 16%, transparent)',
-      flowFinishFg: s.flowAtEnd ? '#fff' : 'var(--sub)',
+      flowFinishBg: s.flowAtEnd ? 'var(--cta)' : 'var(--veil)',
+      flowFinishFg: s.flowAtEnd ? 'var(--oncta)' : 'var(--sub)',
       flowFinishCursor: s.flowAtEnd ? 'pointer' : 'default',
       flowSpeedOpts: [
         { label: '느리게', v: 240 },
@@ -2292,8 +2393,8 @@ class Component extends DCLogic {
         return {
           label: o.label,
           border: on ? 'var(--accent)' : 'var(--line)',
-          bg: on ? 'var(--accent)' : 'transparent',
-          fg: on ? '#fff' : 'var(--sub)',
+          bg: on ? 'var(--cta)' : 'transparent',
+          fg: on ? 'var(--oncta)' : 'var(--sub)',
           pick: () => { localStorage.setItem('sp_flow_speed', String(o.v)); this.setState({ flowSpeed: o.v, flowSpeedOpen: false }); }
         };
       }),
@@ -2335,7 +2436,7 @@ class Component extends DCLogic {
         this.setState({ pl: null });
         this._doneKey = this.state.flowKey;
         this.markDone(); this.stopFlowLoop(); this.requestWake(false); this.saveFlowPos(); const back = this.sgTakeReturn(this.state.flowKey); this.setState(Object.assign({ tab: 'home', flowKey: null, flowPlay: false, flowSpeedOpen: false, flowAtEnd: false, collapsed: {}, query: '', doneMsg: this.doneAllowed() }, back || {})); },
-      shellPadBottom: open || flow || onHome ? '0px' : '84px', /* 칼럼 읽기는 fixed 오버레이 */
+      shellPadBottom: open || flow || onHome || s.tab === 'song' || s.tab === 'pl' ? '0px' : '84px', /* 칼럼 읽기는 fixed 오버레이 */
       openBlocks: (openPages[op].blocks || []).map(b => ({ h: b.h, qlines: this.quoteLines(b.lines) })),
       openPageLabel: (op + 1) + ' / ' + openPages.length,
       barTitle: op === 0 ? '' : open.title,
@@ -2396,11 +2497,11 @@ class Component extends DCLogic {
       navRowDir: handed === 'left' ? 'row-reverse' : 'row',
       flowRowDir: handed === 'left' ? 'row-reverse' : 'row',
       setLeftHand: setHand('left'), setRightHand: setHand('right'),
-      leftHandBg: handed === 'left' ? 'var(--accent)' : 'none', leftHandFg: handed === 'left' ? '#fff' : 'var(--sub)', leftHandBorder: handed === 'left' ? 'var(--accent)' : 'var(--line)',
-      rightHandBg: handed === 'right' ? 'var(--accent)' : 'none', rightHandFg: handed === 'right' ? '#fff' : 'var(--sub)', rightHandBorder: handed === 'right' ? 'var(--accent)' : 'var(--line)',
+      leftHandBg: handed === 'left' ? 'var(--cta)' : 'none', leftHandFg: handed === 'left' ? 'var(--oncta)' : 'var(--sub)', leftHandBorder: handed === 'left' ? 'var(--rose)' : 'var(--line)',
+      rightHandBg: handed === 'right' ? 'var(--cta)' : 'none', rightHandFg: handed === 'right' ? 'var(--oncta)' : 'var(--sub)', rightHandBorder: handed === 'right' ? 'var(--rose)' : 'var(--line)',
       closePrayer: () => { const back = this.sgTakeReturn(this.state.openKey); this.setState(Object.assign({ openKey: null, openPage: 0, collapsed: {}, query: '' }, back ? { tab: 'song', sg: 'map', sgSel: null } : {})); },
       hourBars, peakHourLabel: peak + '시',
-      darkToggleBg: dark ? 'var(--accent)' : '#c9c7c3', darkKnobLeft: dark ? 28 : 4,
+      darkToggleBg: dark ? 'var(--accent)' : '#d9c9b7', darkKnobLeft: dark ? 28 : 4,
       copyAccount: () => { navigator.clipboard && navigator.clipboard.writeText('국민 92311516646'); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600); },
       copyLabel: s.copied ? '복사됨 ✓' : '복사',
       heroY: s.heroY,
