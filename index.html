@@ -27,8 +27,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png?v=rose1">
 <link rel="apple-touch-icon" href="icon-192.png?v=rose1">
-<script src="prayers-data.js?v=20261230c"></script>
-<script src="song-data.js?v=20261230c"></script>
+<script src="prayers-data.js?v=20261230d"></script>
+<script src="song-data.js?v=20261230d"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cd8263"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#fdf9f3"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#fdf9f3"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -1326,11 +1326,11 @@ class Component extends DCLogic {
     for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
     return prefix + h.toString(36);
   }
-  PATCH_VER = '20261230c';
+  PATCH_VER = '20261230d';
   PATCH_NOTES = [
+    "아가서 목록이 큰 사진 카드로 바뀌었습니다 — 날마다 다른 사진으로 만나 보세요",
     "아가서 DAY 2에 화보가 실렸습니다 — 지난 말씀도 목록에서 바로 펼쳐 보세요",
-    "앱이 새 옷을 입었습니다. 동트는 들판의 빛깔로 홈과 모든 화면이 바뀌었습니다",
-    "아가서 강해 DAY 2 「말씀의 입맞춤」이 열렸습니다"
+    "앱이 새 옷을 입었습니다. 동트는 들판의 빛깔로 홈과 모든 화면이 바뀌었습니다"
   ];
   // ── 공유 주소: 지금 접속한 주소 그대로 (어느 주소로 들어와도 링크가 살아 있게) ──
   siteUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
@@ -1639,11 +1639,15 @@ class Component extends DCLogic {
   sgVine(k,w,style){ return React.createElement('svg',{key:k,className:'opVine',width:w,height:w/5,viewBox:'0 0 160 32','aria-hidden':true,style:style||null},React.createElement('use',{href:'#opVine'})); }
   sgKicker(d){ return ['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · '); }
   sgPlates(d){ return (d&&Array.isArray(d.plates)?d.plates:[]).filter(p=>p&&p.src&&p.w>0&&p.h>0); }
-  // 섬네일: 최신 편은 현장 스틸(얼굴 높이 기준), 지난 편은 화보 표지를 먼저 쓴다. 한쪽이 없으면 다른 쪽
-  sgThumb(d,style,focus,still){
-    const p=still&&d.photo?null:this.sgPlates(d)[0], src=p?p.src:d.photo, pos=p?(p.focus||focus):'50% '+Math.round((d.face?d.face[1]:.3)*100)+'%';
+  // 섬네일: 화보와 현장 사진을 하루씩 번갈아 쓰고, 현장은 목사님과 찬양 인도를 다시 번갈아 쓴다(화보 → 목사님 → 화보 → 찬양).
+  // 날짜로 정하므로 새 편이 올라와도 지난 편 사진은 바뀌지 않는다. 그날만 바꾸려면 데이터에 thumb: 'plate' | 'photo' | 'praise'
+  sgThumb(d,style){
+    const at=f=>Array.isArray(f)?Math.round(f[0]*100)+'% '+Math.round(f[1]*100)+'%':'50% 30%', pl=this.sgPlates(d)[0];
+    const pic={ plate:pl&&[pl.src,pl.focus||'50% 70%'], photo:d.photo&&[d.photo,at(d.face)], praise:d.praise&&[d.praise,at(d.praiseFace)] };
+    const kind=d.thumb||['plate','photo','plate','praise'][(d.day-1)%4];
+    const p=[kind,'praise','photo','plate'].map(k=>pic[k]).find(Boolean);
     return React.createElement('span',{key:'i',className:'sgPlate',style:Object.assign({flex:'none',position:'relative',display:'block',background:'var(--veil)'},style)},
-      src?React.createElement('img',{src,alt:'',decoding:'async',onError:e=>{ e.currentTarget.style.visibility='hidden'; },style:{position:'absolute',inset:0,objectPosition:pos}}):null);
+      p?React.createElement('img',{src:p[0],alt:'',decoding:'async',onError:e=>{ e.currentTarget.style.visibility='hidden'; },style:{position:'absolute',inset:0,objectPosition:p[1]}}):null);
   }
   sgMap(){
     const S=window.SONG_SERIES, E=React.createElement, total=S.total||S.days.length, read=this.sgReadIds(), dk=this.state.theme==='dark';
@@ -1661,21 +1665,24 @@ class Component extends DCLogic {
           E('span',{key:'l',style:{fontSize:10.5,fontWeight:600,color:st==='flower'?'var(--accent)':(st==='bud'?'var(--text)':'var(--sub)'),opacity:st==='bare'?.75:1}},'D'+n) ]);
     });
     const bloomed=total>0&&nRead>=total;
-    // 모든 편을 같은 크기 카드로, 최신순 5개씩(감독 지시: 하나만 크게 하지 않는다). 6편째부터 페이지 번호가 생긴다
+    // 모든 편을 똑같이 큰 카드로, 최신순 5개씩(감독 지시: 하나만 크게 하지 않는다). 6편째부터 페이지 번호가 생긴다
     const days=S.days.slice().sort((a,b)=>b.day-a.day), PER=5, pages=Math.ceil(days.length/PER), pg=Math.max(0,Math.min(this.state.sgPage||0,pages-1));
     const open=d=>()=>this.setState({sgSel:d.id,sgShareMsg:''}), isRead=d=>read.indexOf(d.id)>=0;
-    const cut={display:'block',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'};
-    const list=!days.length?null:E('div',{key:'ls',role:'list','aria-label':'말씀 목록',style:{margin:'20px 16px 0',border:'1px solid var(--line)',borderRadius:20,overflow:'hidden',background:'var(--card)'}},
-      days.slice(pg*PER,pg*PER+PER).map((d,k)=>E('div',{key:d.id,role:'listitem',style:{borderTop:k?'1px solid var(--line)':'none'}},
-        E('button',{onClick:open(d),'aria-label':'DAY '+d.day+' · '+d.title+(isRead(d)?' · 읽음':''),style:{display:'flex',alignItems:'center',gap:14,width:'100%',padding:'10px 14px 10px 10px',border:'none',background:'none',cursor:'pointer',textAlign:'left',fontFamily:'inherit',color:'var(--text)'}},[
-          this.sgThumb(d,{width:76,height:76,borderRadius:13,overflow:'hidden'},'50% 80%',d===days[0]),
-          this.wh('span',{flex:1,minWidth:0,display:'block'},[
-            this.wh('span',Object.assign({fontSize:11.5,color:'var(--sub)'},cut),this.sgKicker(d)),
-            this.wh('span',Object.assign({fontFamily:'var(--display)',fontSize:16.5,fontWeight:600,lineHeight:1.4,marginTop:3},cut),d.title),
-            this.wh('span',{display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',fontFamily:'var(--serif)',fontSize:13,lineHeight:1.55,minHeight:'3.1em',color:'var(--sub)',marginTop:2},d.one) ]),
-          isRead(d)?this.wh('span',{flex:'none',display:'block',width:22,height:28,overflow:'hidden'},E('span',{style:{display:'block',transform:'scale(.68)',transformOrigin:'0 0'}},this.sgCellSvg('flower'))):null ]))));
-    const pager=pages<2?null:E('nav',{key:'pg','aria-label':'말씀 페이지',style:{display:'flex',justifyContent:'center',gap:2,marginTop:10}},
-      Array.from({length:pages},(_,n)=>E('button',{key:n,'aria-label':(n+1)+'페이지','aria-current':n===pg?'true':undefined,onClick:()=>this.setState({sgPage:n}),style:{width:44,height:44,padding:0,border:'none',background:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}},
+    // 긴 제목(10자~)이나 긴 한 문장(32자~)이 하나라도 있으면 모든 페이지의 카드를 같은 높이로 키운다
+    const cardH=days.some(d=>(d.title||'').length>9||(d.one||'').length>31)?200:172;
+    const goPage=n=>()=>this.setState({sgPage:n},()=>{ const b=this._sgMapEl, l=b&&b.querySelector('[role="list"]'); if(l) b.scrollTop+=l.getBoundingClientRect().top-b.getBoundingClientRect().top-14; });
+    const list=!days.length?null:E('div',{key:'ls',role:'list','aria-label':'말씀 목록',style:{display:'grid',gridTemplateColumns:'minmax(0,1fr)',gridAutoRows:'1fr',gap:12,margin:'20px 16px 0'}},
+      days.slice(pg*PER,pg*PER+PER).map(d=>E('div',{key:d.id,role:'listitem',style:{display:'flex'}},
+        E('button',{onClick:open(d),'aria-label':'DAY '+d.day+' · '+d.title+(isRead(d)?' · 읽음':''),style:{position:'relative',display:'flex',alignItems:'stretch',width:'100%',minHeight:cardH,padding:0,border:'1px solid var(--line)',borderRadius:20,overflow:'hidden',background:'var(--card)',cursor:'pointer',textAlign:'left',fontFamily:'inherit',color:'var(--text)'}},[
+          this.sgThumb(d,{width:'38%'}),
+          this.wh('span',{flex:1,minWidth:0,display:'flex',flexDirection:'column',justifyContent:'center',padding:'16px 16px 16px 18px'},[
+            this.wh('span',{fontSize:11.5,color:'var(--sub)'},this.sgKicker(d)),
+            this.wh('span',{fontFamily:'var(--display)',fontSize:20,fontWeight:600,lineHeight:1.4,marginTop:6},d.title),
+            this.wh('span',{display:'-webkit-box',WebkitLineClamp:3,WebkitBoxOrient:'vertical',overflow:'hidden',fontFamily:'var(--serif)',fontSize:14,lineHeight:1.7,color:'var(--sub)',marginTop:8},d.one),
+            this.wh('span',{fontSize:13,fontWeight:600,color:'var(--accent)',marginTop:12},'펼쳐 보기') ]),
+          isRead(d)?this.wh('span',{position:'absolute',right:14,bottom:12,display:'block',width:22,height:28,overflow:'hidden'},E('span',{style:{display:'block',transform:'scale(.68)',transformOrigin:'0 0'}},this.sgCellSvg('flower'))):null ]))));
+    const pager=pages<2?null:E('nav',{key:'pg','aria-label':'말씀 페이지',style:{display:'flex',justifyContent:'center',gap:2,marginTop:14}},
+      Array.from({length:pages},(_,n)=>E('button',{key:n,'aria-label':(n+1)+'페이지','aria-current':n===pg?'true':undefined,onClick:goPage(n),style:{width:44,height:44,padding:0,border:'none',background:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}},
         this.wh('span',{width:34,height:34,borderRadius:17,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--display)',fontSize:15,fontWeight:600,background:n===pg?'var(--cta)':'none',color:n===pg?'var(--oncta)':'var(--sub)'},n+1))));
     if(!this._sgMapRef) this._sgMapRef=el=>{ this._sgMapEl=el; if(el) el.scrollTop=this.state.sgJust?0:(this._sgMapTop||0); };
     return E('div',{ref:this._sgMapRef,style:{position:'absolute',inset:0,overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--bg)',paddingTop:4,paddingBottom:110}},
