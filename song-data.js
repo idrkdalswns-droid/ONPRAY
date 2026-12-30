@@ -133,5 +133,11 @@ window.SONG_SERIES.days.push({
   ],
   prayerTitle: "아가서 DAY 2 · 말씀의 입맞춤",
   photo: "assets/song/s2.webp",
-  face: [0.57, 0.24]
+  face: [0.57, 0.24],
+  plates: [
+    {"src":"assets/song/s2-1.webp","w":1000,"h":1500,"sky":0.53,"alt":"동트는 들판에서 신랑의 손에 이끌려 첫걸음을 떼는 신부의 뒷모습"},
+    {"src":"assets/song/s2-2.webp","w":1200,"h":820,"at":4,"cap":"부드러운 수건에 부으면, 물은 스며듭니다","alt":"신부의 두 손이 받쳐 든 리넨 수건에 신랑의 손이 물을 붓는 모습"},
+    {"src":"assets/song/s2-3.webp","w":760,"h":948,"at":5,"cap":"더도 덜도 아닌 그냥 포도주","alt":"들판의 바위 위에 내려놓은 포도주 잔과 백합 꽃잎 하나"},
+    {"src":"assets/song/s2-4.webp","w":760,"h":948,"at":7,"cap":"안에 있는 것이 저절로 배어 나옵니다","alt":"바람 부는 풀밭에서 흰 백합을 쥔 신부의 손과 드레스 자락"}
+  ]
 });
