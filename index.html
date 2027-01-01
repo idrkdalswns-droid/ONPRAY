@@ -27,8 +27,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png?v=rose1">
 <link rel="apple-touch-icon" href="icon-192.png?v=rose1">
-<script src="prayers-data.js?v=20261231a"></script>
-<script src="song-data.js?v=20261231a"></script>
+<script src="prayers-data.js?v=20270102a"></script>
+<script src="song-data.js?v=20270102a"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cd8263"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#fdf9f3"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#fdf9f3"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -1326,11 +1326,11 @@ class Component extends DCLogic {
     for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
     return prefix + h.toString(36);
   }
-  PATCH_VER = '20261231a';
+  PATCH_VER = '20270102a';
   PATCH_NOTES = [
+    "아가서 강해 DAY 4 「금 사슬에 은을 박아」가 열렸습니다 — 사랑하시기에 나를 빚어 가시는 신랑을 만나 보세요",
     "아가서 강해 DAY 3 「검으나 아름답다」가 열렸습니다 — 날마다 그날의 핵심 그림으로 만나 보세요",
-    "아가서 목록이 큰 사진 카드로 바뀌었습니다 — 날마다 다른 사진으로 만나 보세요",
-    "아가서 DAY 2에 화보가 실렸습니다 — 지난 말씀도 목록에서 바로 펼쳐 보세요"
+    "아가서 목록이 큰 사진 카드로 바뀌었습니다 — 날마다 다른 사진으로 만나 보세요"
   ];
   // ── 공유 주소: 지금 접속한 주소 그대로 (어느 주소로 들어와도 링크가 살아 있게) ──
   siteUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
