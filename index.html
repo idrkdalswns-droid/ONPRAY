@@ -44,9 +44,11 @@ html,body{margin:0;padding:0;word-break:keep-all;overflow-wrap:break-word;backgr
 /* 홈 전면 사진: 사진이 오기 전에도 같은 빛깔의 바탕이 먼저 보인다. 위 하늘에는 잉크 글씨, 아래 풀밭에는 크림 글씨 */
 .hmPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 60%;background:linear-gradient(180deg,#efe6dd 0,#fbe7d6 42%,#cdbfa2 58%,#6f6d45 80%,#4b482a 100%);}
 .hmShade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(38,30,14,.62) 0,rgba(38,30,14,.4) 38%,rgba(38,30,14,0) 100%);pointer-events:none;}
-.hmScript{color:#9e5940;} .hmRef{color:#5a4234;} .hmCount{color:#fffaf2;text-shadow:0 1px 8px rgba(30,22,10,.55);}
+.hmShade.deep{height:30%;background:linear-gradient(to top,rgba(44,28,16,.84) 0,rgba(44,28,16,.72) 44%,rgba(44,28,16,.3) 72%,rgba(44,28,16,0) 100%);}
+.hmPhoto.night~*{--text:#fbf1e4;--sub:#dcc9b5;--accent:#f0c6ad;} .hmScript{color:#9e5940;} .hmRef{color:#5a4234;} .hmCount{color:#fffaf2;text-shadow:0 1px 8px rgba(30,22,10,.55);}
 [data-theme="dark"] .hmPhoto{filter:brightness(.5) saturate(.95);}
-[data-theme="dark"] .hmShade{height:100%;background:linear-gradient(to top,rgba(25,18,13,.86) 0,rgba(44,25,13,.44) 42%,rgba(52,29,15,.4) 100%);}
+[data-theme="dark"] .hmShade,[data-theme="dark"] .hmShade.deep{height:100%;background:linear-gradient(to top,rgba(25,18,13,.86) 0,rgba(44,25,13,.44) 42%,rgba(52,29,15,.4) 100%);}
+.hmPhoto.night~* .hmScript{color:#f0c6ad;} .hmPhoto.night~* .hmRef{color:#eadccb;}
 [data-theme="dark"] .hmScript{color:#e8bda4;} [data-theme="dark"] .hmRef{color:#dccab6;}
 nav button[aria-current="page"] svg,svg.opGold{stroke:url(#opDawn);} [data-theme="dark"] nav button[aria-current="page"] svg,[data-theme="dark"] svg.opGold{stroke:url(#opDawnN);}
 nav button[aria-current="page"] span::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--rose);margin:3px auto -7px;}
@@ -379,8 +381,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <sc-if value="{{ statsMode }}" hint-placeholder-val="{{ false }}">{{ statsBody }}</sc-if>
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
   <main style="position:relative;min-height:100dvh;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;padding-top:max(env(safe-area-inset-top),10px);background:var(--sky);animation:opFade .5s ease;">
-    <img class="hmPhoto" src="assets/home-dawn.webp" alt="동트는 들판에서 베일을 날리며 서 있는 신부의 뒷모습" fetchpriority="high" decoding="sync">
-    <div class="hmShade" aria-hidden="true"></div>
+    {{ homePhoto }}
     <div style="flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 14px 4px 22px;">
       <button onClick="{{ reloadHome }}" aria-label="홈 새로고침" style="border:none;background:none;padding:0;cursor:pointer;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.12em;color:var(--text);">ONPRAY</button>
       <button onClick="{{ toggleBgm }}" aria-label="배경음악" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:{{ barBgmColor }};padding:0;">
@@ -399,22 +400,12 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
     </div>
 
     <div style="flex:none;position:relative;padding:0 24px calc(80px + env(safe-area-inset-bottom));text-align:center;">
-      <sc-if value="{{ isWeekday }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;gap:10px;">
-          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:56px;min-height:56px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            <svg width="20" height="20" viewBox="0 0 24 24" class="opGold" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-          </button>
-          <button onClick="{{ goToday }}" style="flex:1;min-height:56px;border:none;border-radius:16px;background:var(--cta);color:var(--oncta);font-family:var(--display);font-size:17px;font-weight:600;cursor:pointer;box-shadow:{{ heroCtaShadow }};word-break:keep-all;padding:8px 12px;">{{ todayCtaLabel }}</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ isWeekend }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:10px;">
-          <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:56px;min-height:56px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            <svg width="20" height="20" viewBox="0 0 24 24" class="opGold" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-          </button>
-          <button onClick="{{ goWeekend }}" style="flex:1;min-height:56px;border:none;border-radius:16px;background:var(--cta);color:var(--oncta);font-family:var(--display);font-size:17px;font-weight:600;cursor:pointer;box-shadow:{{ heroCtaShadow }};word-break:keep-all;padding:8px 12px;white-space:pre-line;line-height:1.35;">{{ weekendCtaLabel }}</button>
-        </div>
-      </sc-if>
+      <div style="display:flex;gap:10px;">
+        <button onClick="{{ openFavSheet }}" aria-label="나의 기도문" style="flex:none;width:48px;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" class="opGold" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <button onClick="{{ goToday }}" style="flex:1;height:48px;border:none;border-radius:14px;background:var(--cta);color:var(--oncta);font-family:var(--display);font-size:17px;font-weight:600;cursor:pointer;box-shadow:{{ heroCtaShadow }};white-space:nowrap;padding:0 12px;">보혈 선포하기</button>
+      </div>
       <div class="hmCount" style="font-family:var(--serif);margin-top:14px;font-size:14px;">오늘 <strong style="font-weight:700;">{{ todayTotal }}명</strong>이 이 자리에서 선포했습니다</div>
       <sc-if value="{{ streakLabel }}" hint-placeholder-val="{{ false }}">
         <div class="hmCount" style="font-family:var(--serif);margin-top:3px;font-size:13px;font-weight:700;">{{ streakLabel }}</div>
@@ -1639,6 +1630,19 @@ class Component extends DCLogic {
   sgVine(k,w,style){ return React.createElement('svg',{key:k,className:'opVine',width:w,height:w/5,viewBox:'0 0 160 32','aria-hidden':true,style:style||null},React.createElement('use',{href:'#opVine'})); }
   sgKicker(d){ return ['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · '); }
   sgPlates(d){ return (d&&Array.isArray(d.plates)?d.plates:[]).filter(p=>p&&p.src&&p.w>0&&p.h>0); }
+  // 홈 전면 사진: 아래 목록을 2027-01-02부터 하루에 한 장씩 차례로 쓴다(휴대폰 날짜 기준, 자정에 바뀐다). pos = 잘릴 때 중심, deep = 아래쪽이 밝은 사진이라 글씨 밑을 더 어둡게, night = 위쪽이 어두운 사진이라 글씨를 크림색으로
+  HOME_PHOTOS = [
+    { src:'assets/home-necklace.webp', pos:'46% 50%', deep:true, alt:'땋은 머리에 흰 꽃을 꽂은 신부의 뒷모습, 신랑의 손이 목걸이를 걸어 준다' },
+    { src:'assets/home-curtain.webp', pos:'50% 50%', deep:true, night:true, alt:'신부의 손이 거친 검은 장막을 젖히자 흰 휘장으로 빛이 스며든다' },
+    { src:'assets/home-dawn.webp', pos:'34% 60%', alt:'동트는 들판에서 베일을 날리며 서 있는 신부의 뒷모습' }
+  ];
+  homePhoto(){
+    const E=React.createElement, d=new Date(), L=this.HOME_PHOTOS;
+    const n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,2))/86400000), p=L[((n%L.length)+L.length)%L.length];
+    return E(React.Fragment,null,
+      E('img',{key:p.src,className:'hmPhoto'+(p.night?' night':''),src:p.src,alt:p.alt,decoding:'sync',style:{objectPosition:p.pos}}),
+      E('div',{key:'shade',className:'hmShade'+(p.deep?' deep':''),'aria-hidden':'true'}));
+  }
   // 섬네일: 화보와 현장 사진을 하루씩 번갈아 쓰고, 현장은 목사님과 찬양 인도를 다시 번갈아 쓴다(화보 → 목사님 → 화보 → 찬양).
   // 날짜로 정하므로 새 편이 올라와도 지난 편 사진은 바뀌지 않는다. 그날만 바꾸려면 데이터에 thumb: 'plate' | 'hero' | 'photo' | 'praise'
   // hero = 시트에 나오는 핵심 화보. 세로 칸에 잘릴 때 중심은 thumbFocus(예: '35% 50%')
@@ -1899,7 +1903,9 @@ class Component extends DCLogic {
   // ═══ 프레이리스트 ═══
   plLoad(){ try{ const a=JSON.parse(localStorage.getItem('sp_playlists')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
   plSave(a){ localStorage.setItem('sp_playlists',JSON.stringify(a)); this.forceUpdate(); }
-  plToday(){ const wd=this.weekData||window.PRAYER_DATA; if(!wd) return null; const dow=new Date().getDay(); const i=(dow===0||dow===6)?0:dow-1; return this.keyFor('w', wd.DAYS[i].day+' 보혈 선포'); }
+  // 오늘의 보혈 선포문: 월~금은 그 요일, 토·일은 금요일(감독 2027-01-02). 홈 버튼·플레이리스트 '오늘'·공유 카드가 함께 쓴다
+  weekdayIdx(){ const d=new Date().getDay(); return d===0||d===6?4:d-1; }
+  plToday(){ const wd=this.weekData||window.PRAYER_DATA; return wd ? this.keyFor('w', wd.DAYS[this.weekdayIdx()].day+' 보혈 선포') : null; }
   plResolve(k){ return k==='TODAY' ? this.plToday() : k; }
   plInfo(k){
     const km=this._keyMap||{}; const r=this.plResolve(k); const m=r?km[r]:null;
@@ -2046,9 +2052,7 @@ class Component extends DCLogic {
     const week = window.ECCLESIA_WEEK || [];
     const w2l = window.WORSHIP_TO_LIFE || [];
     const wd = this.weekData;
-    const dow = new Date().getDay();
-    const isWeekend = dow === 0 || dow === 6;
-    const todayIdx = isWeekend ? 0 : dow - 1;
+    const todayIdx = this.weekdayIdx();
     // 실제 본문 컨테이너를 측정해 스크롤 없이 한 화면에 들어가도록 페이지 분할
     const boxH = s.boxH || Math.max(240, (window.innerHeight || 800) - 100);
     const boxW = s.boxW || Math.min(window.innerWidth || 400, 480) - 40;
@@ -2179,7 +2183,7 @@ class Component extends DCLogic {
     const songDay = this.sgDays().slice(-1)[0];
     const kinds = [
       ...(doneP ? [{ id: 'prayer', label: '이 기도문', q: '「' + doneP.title + '」' }] : []),
-      { id: 'today', label: '오늘의 선포', q: wd && !isWeekend ? wd.DAYS[todayIdx].sections[0].lines[0] : (list[0] ? list[0].sections[0].lines[0] : '') },
+      { id: 'today', label: '오늘의 선포', q: wd ? wd.DAYS[todayIdx].sections[0].lines[0] : (list[0] ? list[0].sections[0].lines[0] : '') },
       ...(songDay ? [{ id: 'song', label: '아가서 DAY ' + songDay.day, q: songDay.one }] : [])
     ];
     const kind = kinds.find(k => k.id === s.shareKind) || kinds[0];
@@ -2260,13 +2264,6 @@ class Component extends DCLogic {
     const dark = s.theme === 'dark';
     const onHome = s.tab === 'home' && !s.openKey && !s.flowKey;
     const tabOn = t => ({ color: s.tab === t ? 'var(--accent)' : 'var(--sub)', weight: s.tab === t ? 600 : 400, cur: s.tab === t ? 'page' : 'false' });
-    // 주말 고정 배정: 토·일 모두 '기도의 자리에서 경영하는 자'
-    const findP = t => list.findIndex(p => p.title === t);
-    let weekendIdx = -1;
-    if (isWeekend) {
-      weekendIdx = findP('기도의 자리에서 경영하는 자');
-    }
-    const weekendPrayer = weekendIdx >= 0 ? list[weekendIdx] : null;
     const toTop = () => window.scrollTo(0, 0); // 앞 탭에서 내려 둔 위치가 새 탭에 남지 않게
     const setTab = t => () => { this._songFrom = null; this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: t, openKey: null, flowKey: null, flowPlay: false, collapsed: {}, query: '' }, toTop); };
     return {
@@ -2287,6 +2284,7 @@ class Component extends DCLogic {
       davidBody: s.tab === 'david' ? this.davidBody() : null,
       goDavid: () => { this.stopFlowLoop(); this.requestWake(false); this.setState({ tab: 'david', openKey: null, flowKey: null, flowPlay: false, dv: 'map', dvSong: null, dvSel: null, dvOne: null }); },
       tabDavidColor: tabOn('david').color, tabDavidWeight: tabOn('david').weight,
+      homePhoto: s.tab === 'home' ? this.homePhoto() : null,
       homeBgRef: (el) => {
         if (!el) return;
         const IDS = ['GEN-001','GEN-002','GEN-003','GEN-004','GEN-005','GEN-006','GEN-007','GEN-008','GEN-009','GEN-010','GEN-011','GEN-013','GEN-014','GEN-015','GEN-016','GEN-017','GEN-018','GEN-019','GEN-020','GEN-021','GEN-022','GEN-023','GEN-024','GEN-025','GEN-027','GEN-028','GEN-029','GEN-030','GEN-031','GEN-032','GEN-033','GEN-034','GEN-035','GEN-036','GEN-073'];
@@ -2505,13 +2503,7 @@ class Component extends DCLogic {
       openNextLabel: op === openPages.length - 1 ? '선포 마쳤습니다' : '다음 장',
       openPct: Math.round((op + 1) / openPages.length * 100),
       openPrevOpacity: op === 0 ? 0.35 : 1,
-      todayDayLabel: wd ? wd.DAYS[todayIdx].day : '오늘의',
-      todayCtaLabel: (wd ? wd.DAYS[todayIdx].day : '오늘의') + ' 보혈 선포하기',
-      weekendCtaLabel: (weekendPrayer ? weekendPrayer.title : '오늘의 선포') + '\n선포하기',
-      isWeekend, isWeekday: !isWeekend,
-      weekendTitle: weekendPrayer ? weekendPrayer.title : '',
-      goWeekend: () => { if (weekendPrayer) this.chooseRead(this.keyFor('s', weekendPrayer.title)); },
-      goToday: () => this.chooseRead(this.keyFor('w', wd ? wd.DAYS[todayIdx].day + ' 보혈 선포' : '')),
+      goToday: () => { const k = this.plToday(); if (k) this.chooseRead(k); },
       chooseOpen: !!s.chooseKey,
       chooseChapter: () => { if (s.chooseKey) this.openPrayer(s.chooseKey); },
       chooseFlow: () => { if (s.chooseKey) this.openFlow(s.chooseKey); },
