@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=rose1">
 <link rel="apple-touch-icon" href="icon-192.png?v=rose1">
 <script src="prayers-data.js?v=20270102a"></script>
-<script src="song-data.js?v=20270102a"></script>
+<script src="song-data.js?v=20270102a2"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cd8263"></rect><rect x="46" y="30" width="8" height="40" rx="2" fill="#fdf9f3"></rect><rect x="34" y="42" width="32" height="8" rx="2" fill="#fdf9f3"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -1640,10 +1640,11 @@ class Component extends DCLogic {
   sgKicker(d){ return ['DAY '+d.day,this.sgDate(d.date),d.ref].filter(Boolean).join(' · '); }
   sgPlates(d){ return (d&&Array.isArray(d.plates)?d.plates:[]).filter(p=>p&&p.src&&p.w>0&&p.h>0); }
   // 섬네일: 화보와 현장 사진을 하루씩 번갈아 쓰고, 현장은 목사님과 찬양 인도를 다시 번갈아 쓴다(화보 → 목사님 → 화보 → 찬양).
-  // 날짜로 정하므로 새 편이 올라와도 지난 편 사진은 바뀌지 않는다. 그날만 바꾸려면 데이터에 thumb: 'plate' | 'photo' | 'praise'
+  // 날짜로 정하므로 새 편이 올라와도 지난 편 사진은 바뀌지 않는다. 그날만 바꾸려면 데이터에 thumb: 'plate' | 'hero' | 'photo' | 'praise'
+  // hero = 시트에 나오는 핵심 화보. 세로 칸에 잘릴 때 중심은 thumbFocus(예: '35% 50%')
   sgThumb(d,style){
-    const at=f=>Array.isArray(f)?Math.round(f[0]*100)+'% '+Math.round(f[1]*100)+'%':'50% 30%', pl=this.sgPlates(d)[0];
-    const pic={ plate:pl&&[pl.src,pl.focus||'50% 70%'], photo:d.photo&&[d.photo,at(d.face)], praise:d.praise&&[d.praise,at(d.praiseFace)] };
+    const at=f=>Array.isArray(f)?Math.round(f[0]*100)+'% '+Math.round(f[1]*100)+'%':'50% 30%', pl=this.sgPlates(d)[0], key=this.sgKey(d);
+    const pic={ plate:pl&&[pl.src,pl.focus||'50% 70%'], hero:key&&[key.src,d.thumbFocus||'50% 50%'], photo:d.photo&&[d.photo,at(d.face)], praise:d.praise&&[d.praise,at(d.praiseFace)] };
     const kind=d.thumb||['plate','photo','plate','praise'][(d.day-1)%4];
     const p=[kind,'praise','photo','plate'].map(k=>pic[k]).find(Boolean);
     return React.createElement('span',{key:'i',className:'sgPlate',style:Object.assign({flex:'none',position:'relative',display:'block',background:'var(--veil)'},style)},

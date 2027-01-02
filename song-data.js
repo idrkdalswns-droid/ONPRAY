@@ -198,6 +198,8 @@ window.SONG_SERIES.days.push({
   prayerTitle: "아가서 DAY 3 · 검으나 아름답다",
   photo: "assets/song/s3.webp",
   face: [0.49, 0.28],
+  thumb: "hero",
+  thumbFocus: "33% 50%",
   plates: [
     {"src":"assets/song/s3-1.webp","w":1000,"h":1500,"sky":0.55,"alt":"동트는 들판에서 양 떼가 지나간 길을 발견하고 그 앞에 선 신부의 뒷모습"},
     {"src":"assets/song/s3-2.webp","w":1200,"h":800,"at":6,"hero":"50% 45%","cap":"거친 천막 같은 나를 왕궁의 휘장 같다 하십니다","alt":"신부의 손이 거친 검은 천을 젖히자 빛이 스민 흰 휘장이 드러나는 모습"},
@@ -267,6 +269,8 @@ window.SONG_SERIES.days.push({
   face: [0.56, 0.38],
   praise: "assets/song/s4-w.webp",
   praiseFace: [0.48, 0.3],
+  thumb: "hero",
+  thumbFocus: "32% 50%",
   plates: [
     {"src":"assets/song/s4-1.webp","w":1000,"h":1500,"sky":0.5,"alt":"동트는 들판에서 왕의 준마 곁에 서서 말의 목에 손을 얹은 신부의 뒷모습"},
     {"src":"assets/song/s4-4.webp","w":760,"h":950,"at":5,"cap":"하나님의 눈에 보이는 가능성을 붙듭니다","alt":"리넨 천 위에 놓인 금 사슬과 아직 박히지 않은 은구슬"},
